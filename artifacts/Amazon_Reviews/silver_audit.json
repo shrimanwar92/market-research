@@ -1,0 +1,42 @@
+{
+    "subject_id": "asins",
+    "duplicates": {
+        "enabled": true,
+        "keep": "first"
+    },
+    "drop_features": [
+        "id",
+        "ean",
+        "keys",
+        "manufacturer",
+        "manufacturerNumber",
+        "reviews.sourceURLs",
+        "reviews.userCity",
+        "reviews.userProvince",
+        "reviews.username",
+        "sizes",
+        "upc"
+    ],
+    "imputation": {
+        "mean": [],
+        "median": [
+            "reviews.numHelpful",
+            "reviews.rating"
+        ],
+        "boolean_mode": [
+            "reviews.doRecommend"
+        ],
+        "categorical_mode": [
+            "colors",
+            "dimension",
+            "reviews.date",
+            "reviews.title",
+            "weight"
+        ]
+    },
+    "sentiment": {
+        "strategy": "rating",
+        "source_column": "reviews.rating",
+        "confidence": 0.85
+    }
+}

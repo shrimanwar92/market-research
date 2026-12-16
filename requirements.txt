@@ -4,7 +4,6 @@ scikit-learn
 statsmodels
 fg-data-profiling
 pyclustertend
-xgboost
 dotenv
 category_encoders
 setuptools < 81
@@ -14,8 +13,7 @@ snowflake-connector-python
 onnxruntime 
 transformers
 pyarrow
-wordcloud
 matplotlib
 umap-learn
-yake
 ftfy
+feature_engine

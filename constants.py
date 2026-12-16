@@ -12,7 +12,7 @@ current_dir = Path(__file__).resolve().parent
 
 IS_MODEL_TRAINING_MODE = False # Set to True when training the model, False for inference and report generation
 
-DATASET = "allergy18_native_complete"
+DATASET = "Amazon_Reviews"
 TARGET_COLUMN = None
 AUTO_INC_ID = "generated_id"
 COMPACT_DIM = 384

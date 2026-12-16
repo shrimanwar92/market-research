@@ -8,10 +8,10 @@ sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
 def run_pipeline():
     # ---- GENERATE DOMAIN POLICY ----
-    subprocess.run([
-        sys.executable,
-        "cleaning/clustering/generate_domain_policy.py"
-    ], check=True)
+    # subprocess.run([
+    #     sys.executable,
+    #     "cleaning/clustering/generate_domain_policy.py"
+    # ], check=True)
 
     # ---- AUDIT ----
     subprocess.run([

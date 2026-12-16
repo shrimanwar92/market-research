@@ -1,0 +1,40 @@
+{
+    "domain": "E-commerce product catalog with customer reviews for Amazon consumer electronics (Kindle, Echo, Fire tablets, and accessories)",
+    "subject_id": "asins",
+    "protected_features": [
+        "brand",
+        "categories",
+        "colors",
+        "dateAdded",
+        "dateUpdated",
+        "dimension",
+        "name",
+        "prices",
+        "reviews.date",
+        "reviews.doRecommend",
+        "reviews.numHelpful",
+        "reviews.rating",
+        "reviews.text",
+        "reviews.title",
+        "weight"
+    ],
+    "technical_garbage": [
+        "id",
+        "asins",
+        "ean",
+        "keys",
+        "manufacturer",
+        "manufacturerNumber",
+        "reviews.sourceURLs",
+        "reviews.userCity",
+        "reviews.userProvince",
+        "reviews.username",
+        "sizes",
+        "upc"
+    ],
+    "sentiment": {
+        "strategy": "rating",
+        "source_column": "reviews.rating",
+        "confidence": 0.85
+    }
+}

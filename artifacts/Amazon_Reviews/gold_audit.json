@@ -1,0 +1,47 @@
+{
+    "subject_id": "asins",
+    "recommended_algorithm": "GMM",
+    "encoding": {
+        "one_hot": [
+            "brand",
+            "categories",
+            "colors",
+            "dimension",
+            "weight"
+        ],
+        "rare_label": [
+            "categories"
+        ],
+        "binary_cast": [
+            "reviews.doRecommend"
+        ]
+    },
+    "transformations": {
+        "yeo_johnson": [
+            "reviews.numHelpful"
+        ]
+    },
+    "scaling": {
+        "robust": [],
+        "standard": [
+            "reviews.numHelpful"
+        ],
+        "min_max": [
+            "reviews.rating"
+        ]
+    },
+    "text_embeddings": {
+        "embed_columns": [
+            "reviews.text",
+            "reviews.title"
+        ]
+    },
+    "use_parquet": true,
+    "sentiment": {
+        "strategy": "rating",
+        "source_column": "reviews.rating",
+        "confidence": 0.85,
+        "min_value": 1.0,
+        "max_value": 5.0
+    }
+}

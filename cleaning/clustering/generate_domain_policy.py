@@ -4,8 +4,8 @@ import os
 import re
 import sys
 import time
+from functools import wraps
 
-import boto3
 from dotenv import load_dotenv
 
 sys.path.append(
@@ -15,8 +15,6 @@ sys.path.append(
 from constants import (
     PROFILER_REPORT_PATH,
     DOMAIN_POLICY_PATH,
-    AWS_REGION,
-    MODEL_ID,
 )
 
 load_dotenv()
@@ -39,8 +37,107 @@ DATASET_DESCRIPTION = os.getenv(
     ),
 )
 
-MAX_OUTPUT_TOKENS = int(os.getenv("BEDROCK_MAX_OUTPUT_TOKENS", "4096"))
+MAX_OUTPUT_TOKENS = int(os.getenv("LLM_MAX_OUTPUT_TOKENS", "4096"))
 
+
+# ---------------------------------------------------------------------------
+# Provider interface: any callable that accepts (prompt, system, max_tokens)
+# and returns a raw text string.
+# ---------------------------------------------------------------------------
+
+def bedrock_provider(prompt, system, max_tokens):
+    """AWS Bedrock provider (default, preserves current behavior)."""
+    import boto3
+
+    from constants import AWS_REGION, MODEL_ID
+
+    client = boto3.client("bedrock-runtime", region_name=AWS_REGION)
+    response = client.converse(
+        modelId=MODEL_ID,
+        system=[{"text": system}],
+        messages=[{"role": "user", "content": [{"text": prompt}]}],
+        inferenceConfig={"temperature": 0.1, "maxTokens": max_tokens},
+    )
+
+    stop_reason = response.get("stopReason")
+    if stop_reason not in ("end_turn", "stop_sequence"):
+        raise ValueError(
+            f"Incomplete or unsupported Bedrock response: {stop_reason!r}. "
+            "If max_tokens, increase the supported output token budget."
+        )
+
+    content = response.get("output", {}).get("message", {}).get("content", [])
+    text = "\n".join(
+        block["text"] for block in content if isinstance(block.get("text"), str)
+    ).strip()
+
+    if not text:
+        raise ValueError("Bedrock returned no text content.")
+
+    return text
+
+
+def openai_provider(prompt, system, max_tokens):
+    """OpenAI-compatible provider (works with OpenAI, Groq, Together, etc.)."""
+    from openai import OpenAI
+
+    client = OpenAI()  # reads OPENAI_API_KEY / OPENAI_BASE_URL from env
+    response = client.chat.completions.create(
+        model=os.getenv("OPENAI_MODEL", "gpt-4o-mini"),
+        messages=[
+            {"role": "system", "content": system},
+            {"role": "user", "content": prompt},
+        ],
+        temperature=0.1,
+        max_tokens=max_tokens,
+    )
+    return response.choices[0].message.content.strip()
+
+
+def anthropic_provider(prompt, system, max_tokens):
+    """Anthropic provider."""
+    import anthropic
+
+    client = anthropic.Anthropic()  # reads ANTHROPIC_API_KEY from env
+    response = client.messages.create(
+        model=os.getenv("ANTHROPIC_MODEL", "claude-sonnet-4-20250514"),
+        max_tokens=max_tokens,
+        temperature=0.1,
+        system=system,
+        messages=[{"role": "user", "content": prompt}],
+    )
+    return "\n".join(
+        block.text for block in response.content if hasattr(block, "text")
+    ).strip()
+
+
+# ---------------------------------------------------------------------------
+# Decorator: plug in any provider
+# ---------------------------------------------------------------------------
+
+def llm_provider(provider_fn):
+    """Decorator that injects an LLM provider into the policy generator.
+
+    Usage:
+        @llm_provider(openai_provider)
+        def generate_domain_policy():
+            ...
+    """
+
+    def decorator(func):
+        @wraps(func)
+        def wrapper(*args, **kwargs):
+            kwargs["provider_fn"] = provider_fn
+            return func(*args, **kwargs)
+
+        return wrapper
+
+    return decorator
+
+
+# ---------------------------------------------------------------------------
+# Prompt & parsing (provider-agnostic)
+# ---------------------------------------------------------------------------
 
 def build_prompt(report):
     variables = report.get("variables", {})
@@ -108,6 +205,12 @@ You may wrap it in <json></json> tags.
 """
 
 
+SYSTEM_PROMPT = (
+    "You are a data architect. Return only the requested JSON. "
+    "Do not include reasoning or commentary."
+)
+
+
 def reject_json_constant(value):
     raise ValueError(f"Invalid JSON numeric constant: {value}")
 
@@ -121,38 +224,16 @@ def reject_duplicate_keys(pairs):
     return result
 
 
-def parse_policy_response(response):
-    stop_reason = response.get("stopReason")
-
-    if stop_reason not in ("end_turn", "stop_sequence"):
-        raise ValueError(
-            f"Incomplete or unsupported Bedrock response: {stop_reason!r}. "
-            "If max_tokens, increase the supported output token budget."
-        )
-
-    content = (
-        response.get("output", {})
-        .get("message", {})
-        .get("content", [])
-    )
-    text = "\n".join(
-        block["text"]
-        for block in content
-        if isinstance(block.get("text"), str)
-    ).strip()
-
+def parse_policy_text(text):
+    """Parse raw LLM text output into a policy dict (provider-agnostic)."""
     if not text:
-        raise ValueError("Bedrock returned no text content.")
+        raise ValueError("LLM returned no text content.")
 
     tagged = re.fullmatch(
-        r"<json>\s*(.*?)\s*</json>",
-        text,
-        flags=re.DOTALL | re.IGNORECASE,
+        r"<json>\s*(.*?)\s*</json>", text, flags=re.DOTALL | re.IGNORECASE
     )
     fenced = re.fullmatch(
-        r"```(?:json)?\s*(.*?)\s*```",
-        text,
-        flags=re.DOTALL | re.IGNORECASE,
+        r"```(?:json)?\s*(.*?)\s*```", text, flags=re.DOTALL | re.IGNORECASE
     )
 
     if tagged:
@@ -168,6 +249,10 @@ def parse_policy_response(response):
         object_pairs_hook=reject_duplicate_keys,
     )
 
+
+# ---------------------------------------------------------------------------
+# Validation (unchanged)
+# ---------------------------------------------------------------------------
 
 def validate_policy(policy, variables):
     required = {"domain", "subject_id", "columns", "sentiment"}
@@ -237,12 +322,16 @@ def validate_policy(policy, variables):
     return policy
 
 
-def get_autonomous_domain_policy(max_retries=5):
+# ---------------------------------------------------------------------------
+# Core generation logic (provider-agnostic)
+# ---------------------------------------------------------------------------
+
+def get_autonomous_domain_policy(provider_fn, max_retries=5):
     if max_retries < 1:
         raise ValueError("max_retries must be at least 1.")
 
     if MAX_OUTPUT_TOKENS < 1:
-        raise ValueError("BEDROCK_MAX_OUTPUT_TOKENS must be positive.")
+        raise ValueError("LLM_MAX_OUTPUT_TOKENS must be positive.")
 
     with open(PROFILER_REPORT_PATH, "r", encoding="utf-8") as file:
         report = json.load(file)
@@ -251,55 +340,30 @@ def get_autonomous_domain_policy(max_retries=5):
     if not isinstance(variables, dict) or not variables:
         raise ValueError("Profiler report must contain a nonempty variables object.")
 
-    client = boto3.client("bedrock-runtime", region_name=AWS_REGION)
     prompt = build_prompt(report)
     last_error = None
 
     for attempt in range(max_retries):
         print(f"Generating domain policy: attempt {attempt + 1}/{max_retries}")
 
-        response = client.converse(
-            modelId=MODEL_ID,
-            system=[{
-                "text": (
-                    "You are a data architect. Return only the requested JSON. "
-                    "Do not include reasoning or commentary."
-                )
-            }],
-            messages=[{
-                "role": "user",
-                "content": [{"text": prompt}],
-            }],
-            inferenceConfig={
-                "temperature": 0.1,
-                "maxTokens": MAX_OUTPUT_TOKENS,
-            },
-        )
-
-        print("Bedrock stop reason:", response.get("stopReason"))
-
         try:
-            policy = parse_policy_response(response)
+            text = provider_fn(prompt, SYSTEM_PROMPT, MAX_OUTPUT_TOKENS)
+            policy = parse_policy_text(text)
             return validate_policy(policy, variables)
         except ValueError as error:
             last_error = error
             print(f"Policy validation failed: {error}")
 
-            if response.get("stopReason") in {
-                "max_tokens", "guardrail_intervened", "content_filtered"
-            }:
-                break
-
             if attempt + 1 < max_retries:
                 time.sleep(min(2 ** attempt + 2, 30))
 
     raise RuntimeError(
-        "Bedrock did not produce a valid domain policy."
+        "LLM did not produce a valid domain policy."
     ) from last_error
 
 
-def generate_domain_policy():
-    policy = get_autonomous_domain_policy()
+def _generate_domain_policy_impl(provider_fn):
+    policy = get_autonomous_domain_policy(provider_fn)
 
     protected_features = []
     technical_garbage = []
@@ -323,6 +387,26 @@ def generate_domain_policy():
 
     print(f"Domain policy saved: {final_policy['domain']}")
     return final_policy
+
+
+# ---------------------------------------------------------------------------
+# Public API: pick your provider via decorator or argument
+# ---------------------------------------------------------------------------
+
+@llm_provider(bedrock_provider)
+def generate_domain_policy(provider_fn=None):
+    """Default entry point — uses Bedrock.
+
+    To use a different provider, either:
+      1. Decorate your own function:
+             @llm_provider(openai_provider)
+             def generate_with_openai():
+                 return generate_domain_policy.__wrapped__()
+
+      2. Or call the impl directly:
+             _generate_domain_policy_impl(openai_provider)
+    """
+    return _generate_domain_policy_impl(provider_fn)
 
 
 if __name__ == "__main__":

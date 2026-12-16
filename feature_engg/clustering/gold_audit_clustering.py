@@ -48,9 +48,6 @@ def estimate_metadata_outliers(stats: dict) -> float:
     return p_lower_outliers + p_upper_outliers
 
 def normalize_domain_and_get_algorithm(raw_domain_str: str) -> tuple[str, str]:
-    """
-    Normalizes fuzzy LLM strings into structural domains and locks the matching algorithm.
-    """
     domain_clean = raw_domain_str.lower().strip()
     
     if any(k in domain_clean for k in ["credit card", "financ", "bank", "wealth", "invest"]):
@@ -60,7 +57,7 @@ def normalize_domain_and_get_algorithm(raw_domain_str: str) -> tuple[str, str]:
     elif any(k in domain_clean for k in ["fraud", "cyber", "security", "anomaly", "intrusion"]):
         return "SECURITY_ANOMALIES", "DBSCAN"
     elif any(k in domain_clean for k in ["ecommerce", "retail", "marketing", "churn", "sales", "shop", "e-commerce", "e-comm", "ecomm", "product"]):
-        return "COMMERCE", "KMeans"
+        return "COMMERCE", "Hybrid_GMM_HDBSCAN"  # ← Changed from KMeans
     else:
         return "GENERAL_BEHAVIORAL", "GMM"
 
