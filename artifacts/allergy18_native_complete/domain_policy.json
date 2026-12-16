@@ -1,0 +1,32 @@
+{
+    "domain": "healthcare",
+    "subject_id": "UNIVERSAL_STORE_ID",
+    "protected_features": [
+        "ACTIVE_MASTER_PEERS_1000M",
+        "ALLERGY_VALUE_SHARE_12M",
+        "BILLED_SKUS_12M",
+        "BILLING_ACTIVE_MONTHS_12M",
+        "BILLING_RECENCY_MONTHS",
+        "CONFIRMED_ORDERS_12M",
+        "COUGH_COLD_VALUE_SHARE_12M",
+        "DIGESTIVE_CARE_VALUE_SHARE_12M",
+        "GROSS_BILLING_EUR_12M",
+        "NEAREST_ACTIVE_MASTER_PEER_M",
+        "NEAREST_HEALTHCARE_POI_CAPPED_1000M",
+        "NEGATIVE_BILLING_VALUE_RATIO_12M",
+        "SECTION_ELDERLY_SHARE",
+        "SECTION_MEDIAN_INCOME_PER_CONSUMPTION_UNIT",
+        "SECTION_POPULATION_DENSITY",
+        "SECTION_POPULATION_PER_ACTIVE_MASTER_PHARMACY",
+        "SECTION_YOUTH_SHARE",
+        "VITAMINS_VALUE_SHARE_12M"
+    ],
+    "technical_garbage": [
+        "UNIVERSAL_STORE_ID"
+    ],
+    "sentiment": {
+        "strategy": "none",
+        "source_column": null,
+        "confidence": 0.0
+    }
+}

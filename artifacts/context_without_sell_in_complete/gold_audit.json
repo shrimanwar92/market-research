@@ -1,0 +1,43 @@
+{
+    "subject_id": "UNIVERSAL_STORE_ID",
+    "recommended_algorithm": "GMM",
+    "encoding": {
+        "one_hot": [],
+        "rare_label": [],
+        "binary_cast": []
+    },
+    "transformations": {
+        "yeo_johnson": [
+            "SECTION_POPULATION_DENSITY",
+            "SECTION_MEDIAN_INCOME_PER_CONSUMPTION_UNIT",
+            "ACTIVE_MASTER_PEERS_1000M",
+            "NEAREST_ACTIVE_MASTER_PEER_M",
+            "SECTION_POPULATION_PER_ACTIVE_MASTER_PHARMACY",
+            "SECTION_YOUTH_SHARE"
+        ]
+    },
+    "scaling": {
+        "robust": [
+            "SECTION_ELDERLY_SHARE"
+        ],
+        "standard": [
+            "SECTION_POPULATION_DENSITY",
+            "SECTION_MEDIAN_INCOME_PER_CONSUMPTION_UNIT",
+            "ACTIVE_MASTER_PEERS_1000M",
+            "NEAREST_ACTIVE_MASTER_PEER_M",
+            "SECTION_POPULATION_PER_ACTIVE_MASTER_PHARMACY",
+            "NEAREST_HEALTHCARE_POI_CAPPED_1000M",
+            "SECTION_YOUTH_SHARE"
+        ],
+        "min_max": []
+    },
+    "text_embeddings": {
+        "embed_columns": []
+    },
+    "use_parquet": false,
+    "sentiment": {
+        "strategy": "none",
+        "source_column": null,
+        "confidence": 0.0
+    }
+}

@@ -1,0 +1,19 @@
+{
+    "subject_id": "UNIVERSAL_STORE_ID",
+    "duplicates": {
+        "enabled": true,
+        "keep": "first"
+    },
+    "drop_features": [],
+    "imputation": {
+        "mean": [],
+        "median": [],
+        "boolean_mode": [],
+        "categorical_mode": []
+    },
+    "sentiment": {
+        "strategy": "none",
+        "source_column": null,
+        "confidence": 0.0
+    }
+}

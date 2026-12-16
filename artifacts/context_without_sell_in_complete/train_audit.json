@@ -1,0 +1,16 @@
+{
+    "subject_id": "UNIVERSAL_STORE_ID",
+    "use_parquet": false,
+    "recommended_algorithm": "GMM",
+    "training_features": [
+        "SECTION_POPULATION_DENSITY",
+        "SECTION_MEDIAN_INCOME_PER_CONSUMPTION_UNIT",
+        "ACTIVE_MASTER_PEERS_1000M",
+        "NEAREST_ACTIVE_MASTER_PEER_M",
+        "SECTION_POPULATION_PER_ACTIVE_MASTER_PHARMACY",
+        "NEAREST_HEALTHCARE_POI_CAPPED_1000M",
+        "SECTION_YOUTH_SHARE",
+        "SECTION_ELDERLY_SHARE"
+    ],
+    "omitted_features": []
+}

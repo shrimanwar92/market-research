@@ -1,0 +1,12 @@
+{
+    "algorithm": "GMM",
+    "n_samples": 7974,
+    "n_features": 18,
+    "estimated_clusters": 4,
+    "silhouette_score": 0.10691532790116995,
+    "calinski_harabasz_index": 964.7534703859234,
+    "algo_specific_metrics": {
+        "minimized_bic_score": 113200.07287625821,
+        "converged": true
+    }
+}

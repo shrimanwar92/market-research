@@ -1,0 +1,26 @@
+{
+    "subject_id": "UNIVERSAL_STORE_ID",
+    "use_parquet": false,
+    "recommended_algorithm": "GMM",
+    "training_features": [
+        "SECTION_POPULATION_DENSITY",
+        "SECTION_MEDIAN_INCOME_PER_CONSUMPTION_UNIT",
+        "ACTIVE_MASTER_PEERS_1000M",
+        "NEAREST_ACTIVE_MASTER_PEER_M",
+        "SECTION_POPULATION_PER_ACTIVE_MASTER_PHARMACY",
+        "NEAREST_HEALTHCARE_POI_CAPPED_1000M",
+        "GROSS_BILLING_EUR_12M",
+        "BILLING_ACTIVE_MONTHS_12M",
+        "BILLING_RECENCY_MONTHS",
+        "BILLED_SKUS_12M",
+        "NEGATIVE_BILLING_VALUE_RATIO_12M",
+        "COUGH_COLD_VALUE_SHARE_12M",
+        "DIGESTIVE_CARE_VALUE_SHARE_12M",
+        "VITAMINS_VALUE_SHARE_12M",
+        "CONFIRMED_ORDERS_12M",
+        "SECTION_YOUTH_SHARE",
+        "SECTION_ELDERLY_SHARE",
+        "ALLERGY_VALUE_SHARE_12M"
+    ],
+    "omitted_features": []
+}

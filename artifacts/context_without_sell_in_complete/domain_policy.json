@@ -1,0 +1,22 @@
+{
+    "domain": "Retail Pharmacy Network Segmentation",
+    "subject_id": "UNIVERSAL_STORE_ID",
+    "protected_features": [
+        "ACTIVE_MASTER_PEERS_1000M",
+        "NEAREST_ACTIVE_MASTER_PEER_M",
+        "NEAREST_HEALTHCARE_POI_CAPPED_1000M",
+        "SECTION_ELDERLY_SHARE",
+        "SECTION_MEDIAN_INCOME_PER_CONSUMPTION_UNIT",
+        "SECTION_POPULATION_DENSITY",
+        "SECTION_POPULATION_PER_ACTIVE_MASTER_PHARMACY",
+        "SECTION_YOUTH_SHARE"
+    ],
+    "technical_garbage": [
+        "UNIVERSAL_STORE_ID"
+    ],
+    "sentiment": {
+        "strategy": "none",
+        "source_column": null,
+        "confidence": 0.0
+    }
+}

@@ -1,0 +1,90 @@
+DRIVER_TAXONOMY = {
+    "Ease of Use": [
+        "easy to use",
+        "user friendly",
+        "simple to use",
+        "easy usage",
+        "convenient to use",
+        "easy to take",
+        "easy to swallow",
+        "easy administration",
+    ],
+
+    "Value for Money": [
+        "good value",
+        "good value for money",
+        "worth the money",
+        "affordable",
+        "affordable price",
+        "reasonable price",
+        "cost effective",
+        "good price",
+        "great price",
+        "worth it",
+    ],
+
+    "Fast Results": [
+        "works fast",
+        "works quickly",
+        "quick results",
+        "fast results",
+        "fast acting",
+        "rapid relief",
+        "quick relief",
+        "fast relief",
+        "immediate relief",
+    ],
+
+    "Product Effectiveness": [
+        "works well",
+        "works effectively",
+        "effective",
+        "provides relief",
+        "effective relief",
+        "reliable relief",
+        "does the job",
+        "actually works",
+        "great results",
+    ],
+
+    "Convenient Delivery": [
+        "convenient delivery",
+        "home delivery",
+        "delivery convenience",
+        "convenient shipping",
+        "easy ordering",
+    ],
+
+    "Fast Delivery": [
+        "fast delivery",
+        "quick delivery",
+        "arrived quickly",
+        "quick shipping",
+        "speedy delivery",
+        "arrived early",
+    ],
+
+    "Packaging Issues": [
+        "damaged packaging",
+        "damaged package",
+        "packaging problem",
+        "damaged product",
+        "opened packaging",
+        "broken seal",
+        "crushed box",
+        "leaked",
+        "damaged box",
+    ],
+
+    "Side Effects": [
+        "side effects",
+        "caused side effects",
+        "undesirable side effects",
+        "unwanted side effects",
+        "adverse effects",
+        "bad reaction",
+        "drowsiness",
+        "nausea",
+        "upset stomach",
+    ],
+}

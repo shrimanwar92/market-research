@@ -1,0 +1,720 @@
+{
+    "algorithm": "GMM",
+    "training_features": [
+        "SECTION_POPULATION_DENSITY",
+        "SECTION_MEDIAN_INCOME_PER_CONSUMPTION_UNIT",
+        "ACTIVE_MASTER_PEERS_1000M",
+        "NEAREST_ACTIVE_MASTER_PEER_M",
+        "SECTION_POPULATION_PER_ACTIVE_MASTER_PHARMACY",
+        "NEAREST_HEALTHCARE_POI_CAPPED_1000M",
+        "SECTION_YOUTH_SHARE",
+        "SECTION_ELDERLY_SHARE"
+    ],
+    "cluster_count": 5,
+    "n_samples": 22131,
+    "profile_metadata": {
+        "feature_space": "values_as_stored_in_labelled_dataset",
+        "centroid_definition": "arithmetic_mean_of_assigned_rows",
+        "distance_definition": "euclidean_distance_to_assigned_group_mean",
+        "std_definition": "sample_standard_deviation_ddof_1"
+    },
+    "global_feature_stats": {
+        "SECTION_POPULATION_DENSITY": {
+            "nonmissing_count": 22131,
+            "missing_count": 0,
+            "mean": 15659.876556145111,
+            "median": 9637.581942595463,
+            "p25": 395.3153761944026,
+            "p75": 24997.232536776526,
+            "min": 0.9047502149216454,
+            "max": 247046.05009631667,
+            "std": 18196.505411232927,
+            "zero_pct_of_observed": 0.0
+        },
+        "SECTION_MEDIAN_INCOME_PER_CONSUMPTION_UNIT": {
+            "nonmissing_count": 22131,
+            "missing_count": 0,
+            "mean": 20203.611269260313,
+            "median": 18550.0,
+            "p25": 16450.0,
+            "p75": 22750.0,
+            "min": 7350.0,
+            "max": 44450.0,
+            "std": 5837.856640259802,
+            "zero_pct_of_observed": 0.0
+        },
+        "ACTIVE_MASTER_PEERS_1000M": {
+            "nonmissing_count": 22131,
+            "missing_count": 0,
+            "mean": 16.09253987619177,
+            "median": 6.999999999999998,
+            "p25": 1.0,
+            "p75": 24.99999999999999,
+            "min": 0.0,
+            "max": 98.0,
+            "std": 19.610848550115332,
+            "zero_pct_of_observed": 18.76553251095748
+        },
+        "NEAREST_ACTIVE_MASTER_PEER_M": {
+            "nonmissing_count": 22131,
+            "missing_count": 0,
+            "mean": 1087.8580671432787,
+            "median": 231.00660487458305,
+            "p25": 160.41178703295998,
+            "p75": 477.30778372137263,
+            "min": 0.0,
+            "max": 20963.38448872271,
+            "std": 2174.197477719495,
+            "zero_pct_of_observed": 0.750079074601238
+        },
+        "SECTION_POPULATION_PER_ACTIVE_MASTER_PHARMACY": {
+            "nonmissing_count": 22131,
+            "missing_count": 0,
+            "mean": 1186.9993146867891,
+            "median": 1078.0,
+            "p25": 711.0,
+            "p75": 1564.9999999999998,
+            "min": 80.49999999999999,
+            "max": 12405.999999999996,
+            "std": 645.8452772790043,
+            "zero_pct_of_observed": 0.0
+        },
+        "NEAREST_HEALTHCARE_POI_CAPPED_1000M": {
+            "nonmissing_count": 22131,
+            "missing_count": 0,
+            "mean": 490.2102004719851,
+            "median": 359.17382130140027,
+            "p25": 173.59578443642698,
+            "p75": 1000.0,
+            "min": 0.0,
+            "max": 1000.0,
+            "std": 362.18936995816625,
+            "zero_pct_of_observed": 0.013555645926528397
+        },
+        "SECTION_YOUTH_SHARE": {
+            "nonmissing_count": 22131,
+            "missing_count": 0,
+            "mean": 0.11816049487619135,
+            "median": 0.1155234657039711,
+            "p25": 0.0969877748896496,
+            "p75": 0.13602382442338629,
+            "min": 0.0,
+            "max": 0.3716887417218543,
+            "std": 0.03504728734622256,
+            "zero_pct_of_observed": 0.022592743210880666
+        },
+        "SECTION_ELDERLY_SHARE": {
+            "nonmissing_count": 22131,
+            "missing_count": 0,
+            "mean": 0.23161583604768546,
+            "median": 0.2251935256861365,
+            "p25": 0.1800115207373271,
+            "p75": 0.2768954045441413,
+            "min": 0.007641196013289,
+            "max": 0.6352941176470588,
+            "std": 0.07894067221341712,
+            "zero_pct_of_observed": 0.0
+        }
+    },
+    "centroids": {
+        "0": [
+            29718.050450815106,
+            26927.44102448888,
+            42.37070321276118,
+            152.41680808048744,
+            936.6618837215105,
+            175.68590227249916,
+            0.10192594831365229,
+            0.26610637937605597
+        ],
+        "1": [
+            28.251655390921904,
+            16725.16633663366,
+            0.017326732673267328,
+            5994.079828655982,
+            613.9763201320131,
+            967.9651363503006,
+            0.07332230939126799,
+            0.34330169440156033
+        ],
+        "2": [
+            12009.10976275295,
+            22486.99845360825,
+            11.45,
+            265.6380447381294,
+            1422.616910080183,
+            433.20832091092683,
+            0.17003004007093142,
+            0.1512918249204955
+        ],
+        "3": [
+            2165.8165631928146,
+            18407.394919532977,
+            1.9264752287787945,
+            1443.5796198527767,
+            1335.4197933101923,
+            778.1296413280752,
+            0.12754985522808712,
+            0.21448935505549707
+        ],
+        "4": [
+            24005.96028804158,
+            18043.402736385804,
+            18.029531292332702,
+            220.02072336463038,
+            1305.3915153978141,
+            316.9011935652213,
+            0.11852576415840418,
+            0.21607172549307063
+        ]
+    },
+    "cluster_distribution": {
+        "0": 0.20112060006325969,
+        "1": 0.0912746825719579,
+        "2": 0.08765984365821698,
+        "3": 0.2863856129411233,
+        "4": 0.3335592607654421
+    },
+    "cluster_profiles": {
+        "0": {
+            "population": 4451,
+            "population_pct": 20.11206000632597,
+            "feature_stats": {
+                "SECTION_POPULATION_DENSITY": {
+                    "nonmissing_count": 4451,
+                    "missing_count": 0,
+                    "mean": 29718.050450815106,
+                    "median": 27224.54898000757,
+                    "p25": 16795.542815793626,
+                    "p75": 39866.647528614994,
+                    "min": 123.31284312154092,
+                    "max": 109937.79137981162,
+                    "std": 16655.600535625552,
+                    "zero_pct_of_observed": 0.0
+                },
+                "SECTION_MEDIAN_INCOME_PER_CONSUMPTION_UNIT": {
+                    "nonmissing_count": 4451,
+                    "missing_count": 0,
+                    "mean": 26927.44102448888,
+                    "median": 25550.0,
+                    "p25": 22750.0,
+                    "p75": 30450.0,
+                    "min": 16450.0,
+                    "max": 44450.0,
+                    "std": 5748.661734743998,
+                    "zero_pct_of_observed": 0.0
+                },
+                "ACTIVE_MASTER_PEERS_1000M": {
+                    "nonmissing_count": 4451,
+                    "missing_count": 0,
+                    "mean": 42.37070321276118,
+                    "median": 40.99999999999999,
+                    "p25": 26.0,
+                    "p75": 56.99999999999999,
+                    "min": 5.0,
+                    "max": 98.0,
+                    "std": 20.024683305994643,
+                    "zero_pct_of_observed": 0.0
+                },
+                "NEAREST_ACTIVE_MASTER_PEER_M": {
+                    "nonmissing_count": 4451,
+                    "missing_count": 0,
+                    "mean": 152.41680808048744,
+                    "median": 151.67086262871618,
+                    "p25": 113.58944339688091,
+                    "p75": 188.1902230390222,
+                    "min": 0.0,
+                    "max": 555.0248723256652,
+                    "std": 60.73980865801141,
+                    "zero_pct_of_observed": 0.044933722758930573
+                },
+                "SECTION_POPULATION_PER_ACTIVE_MASTER_PHARMACY": {
+                    "nonmissing_count": 4451,
+                    "missing_count": 0,
+                    "mean": 936.6618837215105,
+                    "median": 859.9999999999998,
+                    "p25": 597.7499999999998,
+                    "p75": 1216.5,
+                    "min": 142.50000000000003,
+                    "max": 2500.999999999999,
+                    "std": 433.5828453389794,
+                    "zero_pct_of_observed": 0.0
+                },
+                "NEAREST_HEALTHCARE_POI_CAPPED_1000M": {
+                    "nonmissing_count": 4451,
+                    "missing_count": 0,
+                    "mean": 175.68590227249916,
+                    "median": 148.00492558047685,
+                    "p25": 86.9227686677131,
+                    "p75": 236.29241529616564,
+                    "min": 0.0,
+                    "max": 999.2923739785527,
+                    "std": 122.21774384551732,
+                    "zero_pct_of_observed": 0.022466861379465287
+                },
+                "SECTION_YOUTH_SHARE": {
+                    "nonmissing_count": 4451,
+                    "missing_count": 0,
+                    "mean": 0.10192594831365229,
+                    "median": 0.1007121057985757,
+                    "p25": 0.08799323181049065,
+                    "p75": 0.11492468051688434,
+                    "min": 0.0379225061830173,
+                    "max": 0.1772950245269796,
+                    "std": 0.020637319992964375,
+                    "zero_pct_of_observed": 0.0
+                },
+                "SECTION_ELDERLY_SHARE": {
+                    "nonmissing_count": 4451,
+                    "missing_count": 0,
+                    "mean": 0.26610637937605597,
+                    "median": 0.2597597597597597,
+                    "p25": 0.22017981357563116,
+                    "p75": 0.30756331427097217,
+                    "min": 0.0876757650951199,
+                    "max": 0.5831842576028623,
+                    "std": 0.06473545638833113,
+                    "zero_pct_of_observed": 0.0
+                }
+            },
+            "distance_stats": {
+                "mean": 14911.24449838385,
+                "p90": 26333.57666649688,
+                "p95": 32060.991426220055
+            }
+        },
+        "1": {
+            "population": 2020,
+            "population_pct": 9.127468257195789,
+            "feature_stats": {
+                "SECTION_POPULATION_DENSITY": {
+                    "nonmissing_count": 2020,
+                    "missing_count": 0,
+                    "mean": 28.251655390921904,
+                    "median": 10.226345192735902,
+                    "p25": 5.655084632682735,
+                    "p75": 18.237879030351223,
+                    "min": 0.9047502149216454,
+                    "max": 5514.849731559945,
+                    "std": 184.14076872087833,
+                    "zero_pct_of_observed": 0.0
+                },
+                "SECTION_MEDIAN_INCOME_PER_CONSUMPTION_UNIT": {
+                    "nonmissing_count": 2020,
+                    "missing_count": 0,
+                    "mean": 16725.16633663366,
+                    "median": 16450.0,
+                    "p25": 15050.0,
+                    "p75": 18550.0,
+                    "min": 10850.0,
+                    "max": 27438.0,
+                    "std": 2483.1092972572224,
+                    "zero_pct_of_observed": 0.0
+                },
+                "ACTIVE_MASTER_PEERS_1000M": {
+                    "nonmissing_count": 2020,
+                    "missing_count": 0,
+                    "mean": 0.017326732673267328,
+                    "median": 0.0,
+                    "p25": 0.0,
+                    "p75": 0.0,
+                    "min": 0.0,
+                    "max": 1.0,
+                    "std": 0.130518007002007,
+                    "zero_pct_of_observed": 98.26732673267327
+                },
+                "NEAREST_ACTIVE_MASTER_PEER_M": {
+                    "nonmissing_count": 2020,
+                    "missing_count": 0,
+                    "mean": 5994.079828655982,
+                    "median": 5550.536303162238,
+                    "p25": 3855.9451355616875,
+                    "p75": 7596.657788080927,
+                    "min": 77.82776169670522,
+                    "max": 20963.38448872271,
+                    "std": 3040.7869050442014,
+                    "zero_pct_of_observed": 0.0
+                },
+                "SECTION_POPULATION_PER_ACTIVE_MASTER_PHARMACY": {
+                    "nonmissing_count": 2020,
+                    "missing_count": 0,
+                    "mean": 613.9763201320131,
+                    "median": 514.5,
+                    "p25": 297.9999999999999,
+                    "p75": 840.2499999999995,
+                    "min": 89.0,
+                    "max": 4182.000000000002,
+                    "std": 402.3809037107926,
+                    "zero_pct_of_observed": 0.0
+                },
+                "NEAREST_HEALTHCARE_POI_CAPPED_1000M": {
+                    "nonmissing_count": 2020,
+                    "missing_count": 0,
+                    "mean": 967.9651363503006,
+                    "median": 1000.0,
+                    "p25": 1000.0,
+                    "p75": 1000.0,
+                    "min": 0.6086201168161618,
+                    "max": 1000.0,
+                    "std": 156.90968426224185,
+                    "zero_pct_of_observed": 0.0
+                },
+                "SECTION_YOUTH_SHARE": {
+                    "nonmissing_count": 2020,
+                    "missing_count": 0,
+                    "mean": 0.07332230939126799,
+                    "median": 0.0745341614906832,
+                    "p25": 0.05380924654669915,
+                    "p75": 0.09288444735692437,
+                    "min": 0.0,
+                    "max": 0.1443298969072164,
+                    "std": 0.027139684358275205,
+                    "zero_pct_of_observed": 0.24752475247524752
+                },
+                "SECTION_ELDERLY_SHARE": {
+                    "nonmissing_count": 2020,
+                    "missing_count": 0,
+                    "mean": 0.34330169440156033,
+                    "median": 0.3371217013216238,
+                    "p25": 0.2899047054653826,
+                    "p75": 0.38995283018867927,
+                    "min": 0.1670250896057347,
+                    "max": 0.6352941176470588,
+                    "std": 0.07270471883123701,
+                    "zero_pct_of_observed": 0.0
+                }
+            },
+            "distance_stats": {
+                "mean": 3451.7763522353107,
+                "p90": 5841.002751383296,
+                "p95": 6967.856977036215
+            }
+        },
+        "2": {
+            "population": 1940,
+            "population_pct": 8.765984365821698,
+            "feature_stats": {
+                "SECTION_POPULATION_DENSITY": {
+                    "nonmissing_count": 1940,
+                    "missing_count": 0,
+                    "mean": 12009.10976275295,
+                    "median": 7677.002640875936,
+                    "p25": 2558.3525420759984,
+                    "p75": 15116.791090056395,
+                    "min": 1.5484059979432256,
+                    "max": 247046.05009631667,
+                    "std": 16659.83376657961,
+                    "zero_pct_of_observed": 0.0
+                },
+                "SECTION_MEDIAN_INCOME_PER_CONSUMPTION_UNIT": {
+                    "nonmissing_count": 1940,
+                    "missing_count": 0,
+                    "mean": 22486.99845360825,
+                    "median": 21350.0,
+                    "p25": 15750.0,
+                    "p75": 27650.0,
+                    "min": 7350.0,
+                    "max": 44450.0,
+                    "std": 8563.196864427164,
+                    "zero_pct_of_observed": 0.0
+                },
+                "ACTIVE_MASTER_PEERS_1000M": {
+                    "nonmissing_count": 1940,
+                    "missing_count": 0,
+                    "mean": 11.45,
+                    "median": 6.999999999999998,
+                    "p25": 4.0,
+                    "p75": 12.999999999999996,
+                    "min": 0.0,
+                    "max": 93.0,
+                    "std": 13.720975273459011,
+                    "zero_pct_of_observed": 1.6494845360824744
+                },
+                "NEAREST_ACTIVE_MASTER_PEER_M": {
+                    "nonmissing_count": 1940,
+                    "missing_count": 0,
+                    "mean": 265.6380447381294,
+                    "median": 221.12350249439214,
+                    "p25": 114.80633993545533,
+                    "p75": 337.73409441349287,
+                    "min": 0.0,
+                    "max": 3033.907310125569,
+                    "std": 264.2616369176427,
+                    "zero_pct_of_observed": 8.45360824742268
+                },
+                "SECTION_POPULATION_PER_ACTIVE_MASTER_PHARMACY": {
+                    "nonmissing_count": 1940,
+                    "missing_count": 0,
+                    "mean": 1422.616910080183,
+                    "median": 1249.7499999999993,
+                    "p25": 649.75,
+                    "p75": 2016.4999999999993,
+                    "min": 80.49999999999999,
+                    "max": 12405.999999999996,
+                    "std": 991.2864732505661,
+                    "zero_pct_of_observed": 0.0
+                },
+                "NEAREST_HEALTHCARE_POI_CAPPED_1000M": {
+                    "nonmissing_count": 1940,
+                    "missing_count": 0,
+                    "mean": 433.20832091092683,
+                    "median": 351.5977729130069,
+                    "p25": 199.11191361659255,
+                    "p75": 611.9340573581776,
+                    "min": 3.3744275732165967,
+                    "max": 1000.0,
+                    "std": 301.0649978693345,
+                    "zero_pct_of_observed": 0.0
+                },
+                "SECTION_YOUTH_SHARE": {
+                    "nonmissing_count": 1940,
+                    "missing_count": 0,
+                    "mean": 0.17003004007093142,
+                    "median": 0.16632321484032675,
+                    "p25": 0.13602697971034705,
+                    "p75": 0.19882127688414963,
+                    "min": 0.0333333333333333,
+                    "max": 0.3716887417218543,
+                    "std": 0.048949473437533475,
+                    "zero_pct_of_observed": 0.0
+                },
+                "SECTION_ELDERLY_SHARE": {
+                    "nonmissing_count": 1940,
+                    "missing_count": 0,
+                    "mean": 0.1512918249204955,
+                    "median": 0.1406563965170797,
+                    "p25": 0.0903518545464057,
+                    "p75": 0.19909570486576084,
+                    "min": 0.007641196013289,
+                    "max": 0.481615807903952,
+                    "std": 0.07887413199111226,
+                    "zero_pct_of_observed": 0.0
+                }
+            },
+            "distance_stats": {
+                "mean": 13320.461896191731,
+                "p90": 21565.677581432647,
+                "p95": 26489.49859526163
+            }
+        },
+        "3": {
+            "population": 6338,
+            "population_pct": 28.63856129411233,
+            "feature_stats": {
+                "SECTION_POPULATION_DENSITY": {
+                    "nonmissing_count": 6338,
+                    "missing_count": 0,
+                    "mean": 2165.8165631928146,
+                    "median": 330.4412349933767,
+                    "p25": 61.23033823232541,
+                    "p75": 2496.794166214411,
+                    "min": 1.1102172825998793,
+                    "max": 44353.62128145312,
+                    "std": 3923.661723376094,
+                    "zero_pct_of_observed": 0.0
+                },
+                "SECTION_MEDIAN_INCOME_PER_CONSUMPTION_UNIT": {
+                    "nonmissing_count": 6338,
+                    "missing_count": 0,
+                    "mean": 18407.394919532977,
+                    "median": 17850.0,
+                    "p25": 15750.0,
+                    "p75": 20650.0,
+                    "min": 10150.0,
+                    "max": 44450.0,
+                    "std": 3782.149047578987,
+                    "zero_pct_of_observed": 0.0
+                },
+                "ACTIVE_MASTER_PEERS_1000M": {
+                    "nonmissing_count": 6338,
+                    "missing_count": 0,
+                    "mean": 1.9264752287787945,
+                    "median": 1.0,
+                    "p25": 0.0,
+                    "p75": 3.0,
+                    "min": 0.0,
+                    "max": 29.000000000000004,
+                    "std": 2.4285184746004314,
+                    "zero_pct_of_observed": 33.70148311770274
+                },
+                "NEAREST_ACTIVE_MASTER_PEER_M": {
+                    "nonmissing_count": 6338,
+                    "missing_count": 0,
+                    "mean": 1443.5796198527767,
+                    "median": 475.1191645079888,
+                    "p25": 254.18049432270914,
+                    "p75": 1935.9332537092218,
+                    "min": 15.500880731995018,
+                    "max": 17767.224098114228,
+                    "std": 2007.2104455632436,
+                    "zero_pct_of_observed": 0.0
+                },
+                "SECTION_POPULATION_PER_ACTIVE_MASTER_PHARMACY": {
+                    "nonmissing_count": 6338,
+                    "missing_count": 0,
+                    "mean": 1335.4197933101923,
+                    "median": 1225.4999999999995,
+                    "p25": 833.9999999999997,
+                    "p75": 1754.999999999999,
+                    "min": 100.99999999999996,
+                    "max": 4901.999999999998,
+                    "std": 656.5068742235075,
+                    "zero_pct_of_observed": 0.0
+                },
+                "NEAREST_HEALTHCARE_POI_CAPPED_1000M": {
+                    "nonmissing_count": 6338,
+                    "missing_count": 0,
+                    "mean": 778.1296413280752,
+                    "median": 1000.0,
+                    "p25": 535.056938587923,
+                    "p75": 1000.0,
+                    "min": 0.657453607842928,
+                    "max": 1000.0,
+                    "std": 318.73720612866697,
+                    "zero_pct_of_observed": 0.0
+                },
+                "SECTION_YOUTH_SHARE": {
+                    "nonmissing_count": 6338,
+                    "missing_count": 0,
+                    "mean": 0.12754985522808712,
+                    "median": 0.1270358306188925,
+                    "p25": 0.10884296464904537,
+                    "p75": 0.14500800129039373,
+                    "min": 0.0402298850574712,
+                    "max": 0.2336538461538461,
+                    "std": 0.02682738857804707,
+                    "zero_pct_of_observed": 0.0
+                },
+                "SECTION_ELDERLY_SHARE": {
+                    "nonmissing_count": 6338,
+                    "missing_count": 0,
+                    "mean": 0.21448935505549707,
+                    "median": 0.2108363656270475,
+                    "p25": 0.17265362652582283,
+                    "p75": 0.25103919061862123,
+                    "min": 0.0479573712255772,
+                    "max": 0.5238879736408567,
+                    "std": 0.061202346547027275,
+                    "zero_pct_of_observed": 0.0
+                }
+            },
+            "distance_stats": {
+                "mean": 4898.2569216545235,
+                "p90": 8435.684782668792,
+                "p95": 10840.778103779077
+            }
+        },
+        "4": {
+            "population": 7382,
+            "population_pct": 33.355926076544215,
+            "feature_stats": {
+                "SECTION_POPULATION_DENSITY": {
+                    "nonmissing_count": 7382,
+                    "missing_count": 0,
+                    "mean": 24005.96028804158,
+                    "median": 19361.32242088612,
+                    "p25": 10718.873334290753,
+                    "p75": 33227.795097420516,
+                    "min": 22.60910226104457,
+                    "max": 159345.06979592983,
+                    "std": 17994.061516700513,
+                    "zero_pct_of_observed": 0.0
+                },
+                "SECTION_MEDIAN_INCOME_PER_CONSUMPTION_UNIT": {
+                    "nonmissing_count": 7382,
+                    "missing_count": 0,
+                    "mean": 18043.402736385804,
+                    "median": 17850.0,
+                    "p25": 15750.0,
+                    "p75": 19950.0,
+                    "min": 10850.0,
+                    "max": 31850.0,
+                    "std": 3105.4296472610936,
+                    "zero_pct_of_observed": 0.0
+                },
+                "ACTIVE_MASTER_PEERS_1000M": {
+                    "nonmissing_count": 7382,
+                    "missing_count": 0,
+                    "mean": 18.029531292332702,
+                    "median": 14.0,
+                    "p25": 6.999999999999998,
+                    "p75": 24.99999999999999,
+                    "min": 1.0,
+                    "max": 91.0,
+                    "std": 13.708332499559383,
+                    "zero_pct_of_observed": 0.0
+                },
+                "NEAREST_ACTIVE_MASTER_PEER_M": {
+                    "nonmissing_count": 7382,
+                    "missing_count": 0,
+                    "mean": 220.02072336463038,
+                    "median": 205.668739546459,
+                    "p25": 161.08497850787433,
+                    "p75": 261.7364211257652,
+                    "min": 5.662941444939998,
+                    "max": 870.9516923041643,
+                    "std": 96.40792023059508,
+                    "zero_pct_of_observed": 0.0
+                },
+                "SECTION_POPULATION_PER_ACTIVE_MASTER_PHARMACY": {
+                    "nonmissing_count": 7382,
+                    "missing_count": 0,
+                    "mean": 1305.3915153978141,
+                    "median": 1227.4999999999995,
+                    "p25": 894.4999999999995,
+                    "p75": 1660.999999999999,
+                    "min": 241.66666666666657,
+                    "max": 3511.0000000000014,
+                    "std": 538.164367160921,
+                    "zero_pct_of_observed": 0.0
+                },
+                "NEAREST_HEALTHCARE_POI_CAPPED_1000M": {
+                    "nonmissing_count": 7382,
+                    "missing_count": 0,
+                    "mean": 316.9011935652213,
+                    "median": 274.9973994476688,
+                    "p25": 165.5904233593444,
+                    "p75": 424.12992810181544,
+                    "min": 0.0,
+                    "max": 1000.0,
+                    "std": 205.76109081968087,
+                    "zero_pct_of_observed": 0.0270929287455974
+                },
+                "SECTION_YOUTH_SHARE": {
+                    "nonmissing_count": 7382,
+                    "missing_count": 0,
+                    "mean": 0.11852576415840418,
+                    "median": 0.1173980162008744,
+                    "p25": 0.1039046988749172,
+                    "p75": 0.13247585747585738,
+                    "min": 0.0437563110063951,
+                    "max": 0.2044167610419026,
+                    "std": 0.022023334153989802,
+                    "zero_pct_of_observed": 0.0
+                },
+                "SECTION_ELDERLY_SHARE": {
+                    "nonmissing_count": 7382,
+                    "missing_count": 0,
+                    "mean": 0.21607172549307063,
+                    "median": 0.2114621865160128,
+                    "p25": 0.17524057229952306,
+                    "p75": 0.251426618746296,
+                    "min": 0.0582959641255605,
+                    "max": 0.5011111111111111,
+                    "std": 0.05950426313580856,
+                    "zero_pct_of_observed": 0.0
+                }
+            },
+            "distance_stats": {
+                "mean": 14562.209925528141,
+                "p90": 25235.763665763974,
+                "p95": 35074.63182988687
+            }
+        }
+    },
+    "global_distance": {
+        "mean": 10741.838128061494,
+        "p90": 21838.373495751104,
+        "p95": 27664.15767952559
+    }
+}

@@ -1,0 +1,102 @@
+{
+    "0": {
+        "cluster_id": 0,
+        "population": 18,
+        "population_pct": 0.23,
+        "certainty": 0.999,
+        "positive_pct": 0.0,
+        "neutral_pct": 0.0,
+        "negative_pct": 0.0,
+        "avg_rating": null
+    },
+    "1": {
+        "cluster_id": 1,
+        "population": 138,
+        "population_pct": 1.73,
+        "certainty": 0.957,
+        "positive_pct": 0.0,
+        "neutral_pct": 0.0,
+        "negative_pct": 0.0,
+        "avg_rating": null
+    },
+    "2": {
+        "cluster_id": 2,
+        "population": 117,
+        "population_pct": 1.47,
+        "certainty": 0.985,
+        "positive_pct": 0.0,
+        "neutral_pct": 0.0,
+        "negative_pct": 0.0,
+        "avg_rating": null
+    },
+    "3": {
+        "cluster_id": 3,
+        "population": 1579,
+        "population_pct": 19.8,
+        "certainty": 0.909,
+        "positive_pct": 0.0,
+        "neutral_pct": 0.0,
+        "negative_pct": 0.0,
+        "avg_rating": null
+    },
+    "4": {
+        "cluster_id": 4,
+        "population": 2881,
+        "population_pct": 36.13,
+        "certainty": 0.984,
+        "positive_pct": 0.0,
+        "neutral_pct": 0.0,
+        "negative_pct": 0.0,
+        "avg_rating": null
+    },
+    "5": {
+        "cluster_id": 5,
+        "population": 685,
+        "population_pct": 8.59,
+        "certainty": 0.994,
+        "positive_pct": 0.0,
+        "neutral_pct": 0.0,
+        "negative_pct": 0.0,
+        "avg_rating": null
+    },
+    "6": {
+        "cluster_id": 6,
+        "population": 287,
+        "population_pct": 3.6,
+        "certainty": 0.994,
+        "positive_pct": 0.0,
+        "neutral_pct": 0.0,
+        "negative_pct": 0.0,
+        "avg_rating": null
+    },
+    "7": {
+        "cluster_id": 7,
+        "population": 67,
+        "population_pct": 0.84,
+        "certainty": 0.989,
+        "positive_pct": 0.0,
+        "neutral_pct": 0.0,
+        "negative_pct": 0.0,
+        "avg_rating": null
+    },
+    "8": {
+        "cluster_id": 8,
+        "population": 1209,
+        "population_pct": 15.16,
+        "certainty": 0.98,
+        "positive_pct": 0.0,
+        "neutral_pct": 0.0,
+        "negative_pct": 0.0,
+        "avg_rating": null
+    },
+    "9": {
+        "cluster_id": 9,
+        "population": 993,
+        "population_pct": 12.45,
+        "certainty": 0.91,
+        "positive_pct": 0.0,
+        "neutral_pct": 0.0,
+        "negative_pct": 0.0,
+        "avg_rating": null
+    }
+}
