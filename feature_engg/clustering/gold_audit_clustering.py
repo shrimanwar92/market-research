@@ -107,7 +107,8 @@ def run_gold_audit():
         "encoding": {
             "one_hot": [],
             "rare_label": [],
-            "binary_cast": []  # New: Direct 0/1 mapping for clean Booleans
+            "binary_cast": [],
+            "frequency": []
         },
         "transformations": {
             "yeo_johnson": []
@@ -168,22 +169,46 @@ def run_gold_audit():
             gold_plan["encoding"]["binary_cast"].append(col)
 
         # 3. Categorical Text Engine
+        # 2. Categorical Text Engine
         elif col_type in ['Text', 'Categorical']:
             n_distinct = stats.get('n_distinct', 0)
+            max_length = stats.get('max_length', 0)
+            mean_length = stats.get('mean_length', 0)
             
-            # 1. Catch open-ended text or unique IDs early
+            # SKIP: High-cardinality open text (potential IDs, URLs, etc.)
             if n_distinct > 30:
-                print(f"⚠️ Excluding high-cardinality open text feature '{col}' ({n_distinct} unique values).")
+                print(f"⚠️ Excluding high-cardinality text '{col}' ({n_distinct} unique values).")
                 continue
-                
-            # 2. If it has between 11 and 30 categories, it NEEDS Rare Label processing FIRST
-            if n_distinct > 10:
-                print(f"🎭 Registering Rare Label consolidation for '{col}' ({n_distinct} categories)")
+            
+            # SKIP: Long descriptive text that slipped through (e.g., categories with full paths)
+            if mean_length > 50 or max_length > 200:
+                print(f"⚠️ Excluding long descriptive text '{col}' (avg {mean_length:.0f} chars).")
+                continue
+            
+            # AGGREGATE: Multi-value categorical (detected by delimiter or known patterns)
+            if col in ['categories', 'keys']:  # Add your known multi-value columns
+                print(f"🔄 Registering frequency encoding for multi-value column '{col}'")
+                # Use count/frequency instead of one-hot
+                gold_plan["encoding"]["frequency"].append(col)  # NEW: Add this encoding type
+                continue
+            
+            # BINARY: Exactly 2 distinct values
+            if n_distinct == 2:
+                print(f"🔢 Registering binary cast for '{col}'")
+                gold_plan["encoding"]["binary_cast"].append(col)
+                continue
+            
+            # LOW CARDINALITY: 3-10 distinct values → safe for one-hot
+            if 3 <= n_distinct <= 10:
+                print(f"🔢 Registering one-hot encoding for '{col}' ({n_distinct} categories)")
+                gold_plan["encoding"]["one_hot"].append(col)
+                continue
+            
+            # MEDIUM CARDINALITY: 11-30 distinct values → rare label + one-hot
+            if 10 < n_distinct <= 30:
+                print(f"🎭 Registering rare label + one-hot for '{col}' ({n_distinct} categories)")
                 gold_plan["encoding"]["rare_label"].append(col)
-                
-            # 3. EVERY categorical column that survives must ultimately be One-Hot Encoded
-            print(f"🔢 Registering One-Hot Encoding for final output of '{col}'")
-            gold_plan["encoding"]["one_hot"].append(col)
+                gold_plan["encoding"]["one_hot"].append(col)
 
         # Track LongText Columns requiring Embedding Block mapping + PCA
         elif col_type == 'LongText':

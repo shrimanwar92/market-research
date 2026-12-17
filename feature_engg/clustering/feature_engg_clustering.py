@@ -15,6 +15,7 @@ from feature_engine.wrappers import SklearnTransformerWrapper
 from umap import UMAP
 from sklearn.preprocessing import normalize
 from sklearn.base import BaseEstimator, TransformerMixin
+from feature_engine.encoding import CountFrequencyEncoder
 
 # 1. Establish absolute baseline repository context
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -412,6 +413,15 @@ def apply_onnx_embeddings(X, text_columns):
 
     return df
 
+def apply_frequency_encoding(X, columns):
+    """Replace categorical with frequency counts (reduces dimensionality)."""
+    df = X.copy()
+    for col in columns:
+        freq = df[col].value_counts(normalize=True)
+        df[f"{col}_freq"] = df[col].map(freq).fillna(0)
+        df = df.drop(columns=[col])
+    return df
+
 
 def run_gold_engineering():
     print("🚀 Phase 5: Executing feature engineering pipeline")
@@ -456,6 +466,16 @@ def run_gold_engineering():
         if valid_rare:
             steps.append(('rare_encoder', RareLabelEncoder(tol=0.05, n_categories=1, variables=valid_rare)))
             
+    if encoding_cfg.get("frequency"):
+        valid_freq = [c for c in encoding_cfg["frequency"] if c in df.columns]
+        if valid_freq:
+            print(f"📊 Applying frequency encoding to: {valid_freq}")
+            steps.append(('frequency_encoder', FunctionTransformer(
+                func=apply_frequency_encoding,
+                kw_args={'columns': valid_freq},
+                validate=False
+            )))
+    
     if encoding_cfg.get("one_hot"):
         valid_ohe = [c for c in encoding_cfg["one_hot"] if c in df.columns]
         if valid_ohe:

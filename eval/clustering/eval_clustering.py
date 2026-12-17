@@ -11,9 +11,10 @@ sys.path.append(
 )
 
 from constants import (
+    CLUSTER_BASELINE_PATH,
+    GOLD_DATASET_PATH,
     GOLD_LABELLED_DATASET_PATH,
     TRAIN_AUDIT_REPORT,
-    CLUSTER_BASELINE_PATH,
 )
 
 
@@ -80,12 +81,57 @@ def generate_cluster_baseline(cluster_col="Cluster"):
     if cluster_col in training_features:
         raise ValueError("Cluster labels cannot be included as training features.")
 
+    feat_df = None
+    backfilled_features = []
+
+    for feature in training_features:
+        needs_backfill = (feature not in df.columns) or (
+            not is_numeric_dtype(df[feature])
+        )
+        if not needs_backfill:
+            continue
+
+        if feat_df is None:
+            print("Loading feature-engineered dataset for backfill...")
+            feat_df = pd.read_parquet(GOLD_DATASET_PATH)
+            if feat_df.empty:
+                raise ValueError("The feature-engineered dataset is empty.")
+            if not feat_df.columns.is_unique:
+                raise ValueError(
+                    "The feature-engineered dataset contains duplicate column names."
+                )
+
+        if feature not in feat_df.columns or not is_numeric_dtype(
+            feat_df[feature]
+        ):
+            raise ValueError(
+                f"Feature {feature!r} is missing or non-numeric in both "
+                "labelled and feature-engineered datasets."
+            )
+
+        if "generated_id" in df.columns and "generated_id" in feat_df.columns:
+            if df["generated_id"].is_unique and feat_df["generated_id"].is_unique:
+                lookup = feat_df.set_index("generated_id")[feature]
+                df[feature] = df["generated_id"].map(lookup)
+                backfilled_features.append(feature)
+                continue
+
+        if len(df) != len(feat_df):
+            raise ValueError(
+                f"Cannot backfill {feature!r}: row counts differ "
+                f"({len(df)} vs {len(feat_df)}) and no unique ID key is available."
+            )
+
+        df[feature] = feat_df[feature].to_numpy()
+        backfilled_features.append(feature)
+
     missing = [feature for feature in training_features if feature not in df.columns]
     if missing:
         raise ValueError(f"Missing training features: {missing}")
 
     nonnumeric = [
-        feature for feature in training_features
+        feature
+        for feature in training_features
         if not is_numeric_dtype(df[feature])
     ]
     if nonnumeric:
@@ -117,6 +163,7 @@ def generate_cluster_baseline(cluster_col="Cluster"):
             "centroid_definition": "arithmetic_mean_of_assigned_rows",
             "distance_definition": "euclidean_distance_to_assigned_group_mean",
             "std_definition": "sample_standard_deviation_ddof_1",
+            "backfilled_features": backfilled_features,
         },
         "global_feature_stats": summarize_features(df, training_features),
         "centroids": {},
@@ -152,6 +199,7 @@ def generate_cluster_baseline(cluster_col="Cluster"):
 
     print(f"Clusters: {baseline['cluster_count']}")
     print(f"Samples: {baseline['n_samples']}")
+    print(f"Backfilled features: {backfilled_features}")
     print(f"Baseline saved to: {CLUSTER_BASELINE_PATH}")
 
     return baseline

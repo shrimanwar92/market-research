@@ -16,26 +16,52 @@ from utils import Utils
 from analytics.pipelines.amazon import AmazonReportGenerator
 
 class ClusterAnalysis:
-    MODEL_OUTPUT_COLUMNS = ['Cluster', 'Certainty', 'Feature_Sentiment_Score']
+    MODEL_OUTPUT_COLUMNS = ["Cluster", "Certainty", "Feature_Sentiment_Score"]
 
-    @staticmethod
-    def generate_gold_mapping():
+    @classmethod
+    def generate_gold_mapping(cls):
         print("📖 Generating gold mapping dataset...")
         df_labelled = Utils.read_data(GOLD_LABELLED_DATASET_PATH)
         df_clean = Utils.read_data(CLEANED_DATASET_PATH)
 
-        print("🤝 Joining clean + labelled datasets...")
-        
+        if AUTO_INC_ID not in df_clean.columns or AUTO_INC_ID not in df_labelled.columns:
+            raise KeyError(f"Join key {AUTO_INC_ID!r} missing from clean or labelled dataset.")
+
+        available_cols = [
+            col for col in cls.MODEL_OUTPUT_COLUMNS
+            if col in df_labelled.columns
+        ]
+        missing_cols = [
+            col for col in cls.MODEL_OUTPUT_COLUMNS
+            if col not in df_labelled.columns
+        ]
+        if missing_cols:
+            print(f"⚠️ Skipping missing label columns: {missing_cols}")
+
+        # Keep only the join key and requested model output columns from labelled data
+        labelled_subset = (
+            df_labelled[[AUTO_INC_ID] + available_cols]
+            .drop_duplicates(subset=[AUTO_INC_ID], keep="last")
+        )
+
+        # Avoid accidental overwrites if a model column already exists in df_clean
+        cols_to_add = [col for col in available_cols if col not in df_clean.columns]
+        if not cols_to_add:
+            print("ℹ️ All model output columns are already present in cleaned dataset.")
+            Utils.save_to_parquet(df_clean, GOLD_MAPPED_DATASET_PATH)
+            return df_clean
+
+        print(f"🤝 Adding columns {cols_to_add} to cleaned dataset...")
         df_joined = df_clean.merge(
-            df_labelled,
+            labelled_subset[[AUTO_INC_ID] + cols_to_add],
             on=AUTO_INC_ID,
-            how="inner",
-            suffixes=("", "_labelled"),
+            how="left",
         )
 
         Utils.save_to_parquet(df_joined, GOLD_MAPPED_DATASET_PATH)
         print("✅ Mapping successfully created and stored.")
         return df_joined
+
 
     @staticmethod
     def generate_cluster_statistics(df) -> dict:
@@ -74,20 +100,20 @@ class ClusterAnalysis:
 
 if __name__ == "__main__":
     df = ClusterAnalysis.generate_gold_mapping()
-    generator = AmazonReportGenerator(df)
+    # generator = AmazonReportGenerator(df)
     
-    print("📊 Starting Cluster Analysis Post-Training Routine...")
-    macro_persona = ClusterAnalysis.generate_cluster_statistics(df)
-    product_column = generator.product_name_column
+    # print("📊 Starting Cluster Analysis Post-Training Routine...")
+    # macro_persona = ClusterAnalysis.generate_cluster_statistics(df)
+    # product_column = generator.product_name_column
 
-    if product_column in df.columns:
-        macro_persona = generator.calculate_brand_distribution(macro_persona)
-    else:
-        print(
-            f"Skipping brand distribution: "
-            f"column {product_column!r} is not available."
-        )
+    # if product_column in df.columns:
+    #     macro_persona = generator.calculate_brand_distribution(macro_persona)
+    # else:
+    #     print(
+    #         f"Skipping brand distribution: "
+    #         f"column {product_column!r} is not available."
+    #     )
 
-    with open(UNIVERSAL_PERSONAS_PATH, 'w') as f:
-        json.dump(macro_persona, f, indent=4)
-    print(f"🎉 Universal personas stored at: {UNIVERSAL_PERSONAS_PATH}")
+    # with open(UNIVERSAL_PERSONAS_PATH, 'w') as f:
+    #     json.dump(macro_persona, f, indent=4)
+    # print(f"🎉 Universal personas stored at: {UNIVERSAL_PERSONAS_PATH}")

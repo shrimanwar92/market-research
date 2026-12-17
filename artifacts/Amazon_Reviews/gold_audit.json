@@ -3,18 +3,16 @@
     "recommended_algorithm": "GMM",
     "encoding": {
         "one_hot": [
-            "brand",
-            "categories",
             "colors",
-            "dimension",
             "weight"
         ],
-        "rare_label": [
-            "categories"
-        ],
+        "rare_label": [],
         "binary_cast": [
+            "brand",
+            "dimension",
             "reviews.doRecommend"
-        ]
+        ],
+        "frequency": []
     },
     "transformations": {
         "yeo_johnson": [
