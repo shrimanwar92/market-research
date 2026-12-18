@@ -110,7 +110,7 @@ FEATURE_ENGG_STRATEGY_PATH = ARTIFACTS_PATH / "feature_engg_strategy.json"
 CLUSTERING_IMAGE_PATH = ARTIFACTS_PATH / "clustering_viz.png"
 UNIVERSAL_PERSONAS_PATH = ARTIFACTS_PATH / "universal_macro_personas.json"
 PRODUCT_ANALYSIS_PATH = PRODUCT_REPORTS_PATH / "product_analysis.json"
-CLUSTER_BASELINE_PATH = ARTIFACTS_PATH / "cluster_baseline.json"
+CLUSTER_BASELINE_PATH = ARTIFACTS_PATH / "cluster_centeroids.json"
 CLUSTER_PROFILE_PATH = ARTIFACTS_PATH / "cluster_profile.json"
 
 

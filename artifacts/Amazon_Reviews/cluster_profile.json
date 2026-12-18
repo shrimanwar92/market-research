@@ -2,6 +2,8 @@
   "metadata": {
     "n_samples": 1597,
     "n_clusters": 8,
+    "asin_col": "asins",
+    "n_asins": 54,
     "n_numeric_features": 3,
     "n_categorical_features": 5,
     "n_text_features": 2,
@@ -211,6 +213,1177 @@
         "say"
       ]
     }
+  },
+  "asin_cluster_slices": {
+    "B002Y27P3M": [
+      {
+        "cluster_id": "0",
+        "n_reviews": 21,
+        "asin_total": 32,
+        "share_of_asin_pct": 65.62,
+        "is_low_confidence": false,
+        "local_keywords": [
+          "kindle",
+          "read",
+          "page",
+          "book",
+          "buttons"
+        ],
+        "avg_rating": 4.7143,
+        "avg_sentiment": 0.9286,
+        "avg_helpful": 0.0
+      },
+      {
+        "cluster_id": "1",
+        "n_reviews": 10,
+        "asin_total": 32,
+        "share_of_asin_pct": 31.25,
+        "is_low_confidence": false,
+        "local_keywords": [
+          "kindle",
+          "models",
+          "touch",
+          "kindle keyboard",
+          "keyboard"
+        ],
+        "avg_rating": 5.0,
+        "avg_sentiment": 1.0,
+        "avg_helpful": 0.0
+      },
+      {
+        "cluster_id": "6",
+        "n_reviews": 1,
+        "asin_total": 32,
+        "share_of_asin_pct": 3.12,
+        "is_low_confidence": true,
+        "local_keywords": [],
+        "avg_rating": 5.0,
+        "avg_sentiment": 1.0,
+        "avg_helpful": 0.0
+      }
+    ],
+    "B008GG93YE,B00LWHUBPO,B0051QYGXA": [
+      {
+        "cluster_id": "0",
+        "n_reviews": 20,
+        "asin_total": 20,
+        "share_of_asin_pct": 100.0,
+        "is_low_confidence": false,
+        "local_keywords": [],
+        "avg_rating": 4.95,
+        "avg_sentiment": 0.9875,
+        "avg_helpful": 55.25
+      }
+    ],
+    "B008GGCAVM,B00DOPNMVM": [
+      {
+        "cluster_id": "0",
+        "n_reviews": 41,
+        "asin_total": 41,
+        "share_of_asin_pct": 100.0,
+        "is_low_confidence": false,
+        "local_keywords": [],
+        "avg_rating": 4.8293,
+        "avg_sentiment": 0.9573,
+        "avg_helpful": 57.4146
+      }
+    ],
+    "B00CX5P8FC": [
+      {
+        "cluster_id": "3",
+        "n_reviews": 152,
+        "asin_total": 166,
+        "share_of_asin_pct": 91.57,
+        "is_low_confidence": false,
+        "local_keywords": [
+          "tv",
+          "prime",
+          "amazon",
+          "roku",
+          "content"
+        ],
+        "avg_rating": 4.7961,
+        "avg_sentiment": 0.949,
+        "avg_helpful": 0.0
+      },
+      {
+        "cluster_id": "1",
+        "n_reviews": 9,
+        "asin_total": 166,
+        "share_of_asin_pct": 5.42,
+        "is_low_confidence": false,
+        "local_keywords": [
+          "amazon",
+          "love",
+          "easy",
+          "product",
+          "install"
+        ],
+        "avg_rating": 5.0,
+        "avg_sentiment": 1.0,
+        "avg_helpful": 0.0
+      },
+      {
+        "cluster_id": "0",
+        "n_reviews": 5,
+        "asin_total": 166,
+        "share_of_asin_pct": 3.01,
+        "is_low_confidence": false,
+        "local_keywords": [
+          "games",
+          "box",
+          "amazon",
+          "works",
+          "short"
+        ],
+        "avg_rating": 4.2,
+        "avg_sentiment": 0.8,
+        "avg_helpful": 0.0
+      }
+    ],
+    "B00DOPNK14": [
+      {
+        "cluster_id": "0",
+        "n_reviews": 4,
+        "asin_total": 4,
+        "share_of_asin_pct": 100.0,
+        "is_low_confidence": true,
+        "local_keywords": [],
+        "avg_rating": 4.5,
+        "avg_sentiment": 0.875,
+        "avg_helpful": 588.5
+      }
+    ],
+    "B00DOPNLJ0": [
+      {
+        "cluster_id": "0",
+        "n_reviews": 43,
+        "asin_total": 43,
+        "share_of_asin_pct": 100.0,
+        "is_low_confidence": false,
+        "local_keywords": [],
+        "avg_rating": 4.4651,
+        "avg_sentiment": 0.8663,
+        "avg_helpful": 20.3721
+      }
+    ],
+    "B00DOPNO4M,B00BWYQ9YE,B00CYQPMJC,B00CUU1CGY,B00BWYRF7E,B00CYQP3AK": [
+      {
+        "cluster_id": "0",
+        "n_reviews": 51,
+        "asin_total": 70,
+        "share_of_asin_pct": 72.86,
+        "is_low_confidence": false,
+        "local_keywords": [
+          "kindle",
+          "hd",
+          "hdx",
+          "year",
+          "tablet"
+        ],
+        "avg_rating": 4.7255,
+        "avg_sentiment": 0.9314,
+        "avg_helpful": 32.8431
+      },
+      {
+        "cluster_id": "6",
+        "n_reviews": 15,
+        "asin_total": 70,
+        "share_of_asin_pct": 21.43,
+        "is_low_confidence": false,
+        "local_keywords": [
+          "kindle",
+          "amazon",
+          "great",
+          "like",
+          "product"
+        ],
+        "avg_rating": 5.0,
+        "avg_sentiment": 1.0,
+        "avg_helpful": 0.0
+      },
+      {
+        "cluster_id": "3",
+        "n_reviews": 2,
+        "asin_total": 70,
+        "share_of_asin_pct": 2.86,
+        "is_low_confidence": true,
+        "local_keywords": [],
+        "avg_rating": 5.0,
+        "avg_sentiment": 1.0,
+        "avg_helpful": 0.0
+      },
+      {
+        "cluster_id": "4",
+        "n_reviews": 2,
+        "asin_total": 70,
+        "share_of_asin_pct": 2.86,
+        "is_low_confidence": true,
+        "local_keywords": [],
+        "avg_rating": 5.0,
+        "avg_sentiment": 1.0,
+        "avg_helpful": 0.0
+      }
+    ],
+    "B00DU15MU4": [
+      {
+        "cluster_id": "3",
+        "n_reviews": 38,
+        "asin_total": 38,
+        "share_of_asin_pct": 100.0,
+        "is_low_confidence": false,
+        "local_keywords": [],
+        "avg_rating": 4.8684,
+        "avg_sentiment": 0.9671,
+        "avg_helpful": 0.0
+      }
+    ],
+    "B00HX0SRXW": [
+      {
+        "cluster_id": "2",
+        "n_reviews": 59,
+        "asin_total": 133,
+        "share_of_asin_pct": 44.36,
+        "is_low_confidence": false,
+        "local_keywords": [
+          "apple buds",
+          "ve",
+          "range",
+          "reviews",
+          "sound"
+        ],
+        "avg_rating": 3.7119,
+        "avg_sentiment": 0.678,
+        "avg_helpful": 16.3729
+      },
+      {
+        "cluster_id": "5",
+        "n_reviews": 42,
+        "asin_total": 133,
+        "share_of_asin_pct": 31.58,
+        "is_low_confidence": false,
+        "local_keywords": [
+          "headphones",
+          "magnets",
+          "earbuds",
+          "ears",
+          "like"
+        ],
+        "avg_rating": 5.0,
+        "avg_sentiment": 1.0,
+        "avg_helpful": 0.0
+      },
+      {
+        "cluster_id": "7",
+        "n_reviews": 32,
+        "asin_total": 133,
+        "share_of_asin_pct": 24.06,
+        "is_low_confidence": false,
+        "local_keywords": [
+          "headphones",
+          "set headphones",
+          "like",
+          "work",
+          "set"
+        ],
+        "avg_rating": 5.0,
+        "avg_sentiment": 1.0,
+        "avg_helpful": 37.75
+      }
+    ],
+    "B00K5W9WZW": [
+      {
+        "cluster_id": "0",
+        "n_reviews": 10,
+        "asin_total": 12,
+        "share_of_asin_pct": 83.33,
+        "is_low_confidence": false,
+        "local_keywords": [],
+        "avg_rating": 3.8,
+        "avg_sentiment": 0.7,
+        "avg_helpful": 3.4
+      },
+      {
+        "cluster_id": "1",
+        "n_reviews": 2,
+        "asin_total": 12,
+        "share_of_asin_pct": 16.67,
+        "is_low_confidence": true,
+        "local_keywords": [],
+        "avg_rating": 1.0,
+        "avg_sentiment": 0.0,
+        "avg_helpful": 12.5
+      }
+    ],
+    "B00KDRQEYQ": [
+      {
+        "cluster_id": "0",
+        "n_reviews": 6,
+        "asin_total": 6,
+        "share_of_asin_pct": 100.0,
+        "is_low_confidence": false,
+        "local_keywords": [],
+        "avg_rating": 4.8333,
+        "avg_sentiment": 0.9583,
+        "avg_helpful": 302.1667
+      }
+    ],
+    "B00KSR13CE": [
+      {
+        "cluster_id": "0",
+        "n_reviews": 12,
+        "asin_total": 12,
+        "share_of_asin_pct": 100.0,
+        "is_low_confidence": false,
+        "local_keywords": [],
+        "avg_rating": 4.8333,
+        "avg_sentiment": 0.9583,
+        "avg_helpful": 159.4167
+      }
+    ],
+    "B00LORGAG6": [
+      {
+        "cluster_id": "3",
+        "n_reviews": 16,
+        "asin_total": 17,
+        "share_of_asin_pct": 94.12,
+        "is_low_confidence": false,
+        "local_keywords": [],
+        "avg_rating": 2.375,
+        "avg_sentiment": 0.3438,
+        "avg_helpful": 83.375
+      },
+      {
+        "cluster_id": "1",
+        "n_reviews": 1,
+        "asin_total": 17,
+        "share_of_asin_pct": 5.88,
+        "is_low_confidence": true,
+        "local_keywords": [],
+        "avg_rating": 5.0,
+        "avg_sentiment": 1.0,
+        "avg_helpful": 16.0
+      }
+    ],
+    "B00LWHU9D8": [
+      {
+        "cluster_id": "0",
+        "n_reviews": 57,
+        "asin_total": 87,
+        "share_of_asin_pct": 65.52,
+        "is_low_confidence": false,
+        "local_keywords": [
+          "want",
+          "tablet",
+          "screen",
+          "great",
+          "early"
+        ],
+        "avg_rating": 5.0,
+        "avg_sentiment": 1.0,
+        "avg_helpful": 29.1228
+      },
+      {
+        "cluster_id": "3",
+        "n_reviews": 30,
+        "asin_total": 87,
+        "share_of_asin_pct": 34.48,
+        "is_low_confidence": false,
+        "local_keywords": [
+          "samsung",
+          "smartphone",
+          "line",
+          "review",
+          "amazon"
+        ],
+        "avg_rating": 5.0,
+        "avg_sentiment": 1.0,
+        "avg_helpful": 14.4
+      }
+    ],
+    "B00LWHUAF0": [
+      {
+        "cluster_id": "0",
+        "n_reviews": 4,
+        "asin_total": 4,
+        "share_of_asin_pct": 100.0,
+        "is_low_confidence": true,
+        "local_keywords": [],
+        "avg_rating": 5.0,
+        "avg_sentiment": 1.0,
+        "avg_helpful": 643.5
+      }
+    ],
+    "B00LWHUB9A": [
+      {
+        "cluster_id": "0",
+        "n_reviews": 3,
+        "asin_total": 3,
+        "share_of_asin_pct": 100.0,
+        "is_low_confidence": true,
+        "local_keywords": [],
+        "avg_rating": 4.3333,
+        "avg_sentiment": 0.8333,
+        "avg_helpful": 523.3333
+      }
+    ],
+    "B00NO8JJZW": [
+      {
+        "cluster_id": "3",
+        "n_reviews": 11,
+        "asin_total": 12,
+        "share_of_asin_pct": 91.67,
+        "is_low_confidence": false,
+        "local_keywords": [],
+        "avg_rating": 2.0,
+        "avg_sentiment": 0.25,
+        "avg_helpful": 93.3636
+      },
+      {
+        "cluster_id": "1",
+        "n_reviews": 1,
+        "asin_total": 12,
+        "share_of_asin_pct": 8.33,
+        "is_low_confidence": true,
+        "local_keywords": [],
+        "avg_rating": 3.0,
+        "avg_sentiment": 0.5,
+        "avg_helpful": 9.0
+      }
+    ],
+    "B00NO8LX7E": [
+      {
+        "cluster_id": "3",
+        "n_reviews": 18,
+        "asin_total": 18,
+        "share_of_asin_pct": 100.0,
+        "is_low_confidence": false,
+        "local_keywords": [],
+        "avg_rating": 4.0,
+        "avg_sentiment": 0.75,
+        "avg_helpful": 91.1111
+      }
+    ],
+    "B00OQVZDJM": [
+      {
+        "cluster_id": "0",
+        "n_reviews": 3,
+        "asin_total": 3,
+        "share_of_asin_pct": 100.0,
+        "is_low_confidence": true,
+        "local_keywords": [],
+        "avg_rating": 5.0,
+        "avg_sentiment": 1.0,
+        "avg_helpful": 288.6667
+      }
+    ],
+    "B00PD81ETU": [
+      {
+        "cluster_id": "0",
+        "n_reviews": 3,
+        "asin_total": 3,
+        "share_of_asin_pct": 100.0,
+        "is_low_confidence": true,
+        "local_keywords": [],
+        "avg_rating": 4.3333,
+        "avg_sentiment": 0.8333,
+        "avg_helpful": 241.3333
+      }
+    ],
+    "B00QJDS7I4": [
+      {
+        "cluster_id": "0",
+        "n_reviews": 3,
+        "asin_total": 3,
+        "share_of_asin_pct": 100.0,
+        "is_low_confidence": true,
+        "local_keywords": [],
+        "avg_rating": 5.0,
+        "avg_sentiment": 1.0,
+        "avg_helpful": 420.6667
+      }
+    ],
+    "B00QJDU3KY": [
+      {
+        "cluster_id": "0",
+        "n_reviews": 22,
+        "asin_total": 23,
+        "share_of_asin_pct": 95.65,
+        "is_low_confidence": false,
+        "local_keywords": [],
+        "avg_rating": 4.8182,
+        "avg_sentiment": 0.9545,
+        "avg_helpful": 16.0455
+      },
+      {
+        "cluster_id": "1",
+        "n_reviews": 1,
+        "asin_total": 23,
+        "share_of_asin_pct": 4.35,
+        "is_low_confidence": true,
+        "local_keywords": [],
+        "avg_rating": 4.0,
+        "avg_sentiment": 0.75,
+        "avg_helpful": 0.0
+      }
+    ],
+    "B00QJDVBFU": [
+      {
+        "cluster_id": "0",
+        "n_reviews": 3,
+        "asin_total": 3,
+        "share_of_asin_pct": 100.0,
+        "is_low_confidence": true,
+        "local_keywords": [],
+        "avg_rating": 5.0,
+        "avg_sentiment": 1.0,
+        "avg_helpful": 288.6667
+      }
+    ],
+    "B00U879XZ8": [
+      {
+        "cluster_id": "0",
+        "n_reviews": 3,
+        "asin_total": 3,
+        "share_of_asin_pct": 100.0,
+        "is_low_confidence": true,
+        "local_keywords": [],
+        "avg_rating": 5.0,
+        "avg_sentiment": 1.0,
+        "avg_helpful": 288.6667
+      }
+    ],
+    "B00VKLBU3Y": [
+      {
+        "cluster_id": "0",
+        "n_reviews": 4,
+        "asin_total": 4,
+        "share_of_asin_pct": 100.0,
+        "is_low_confidence": true,
+        "local_keywords": [],
+        "avg_rating": 4.5,
+        "avg_sentiment": 0.875,
+        "avg_helpful": 451.75
+      }
+    ],
+    "B00VKM5NFY": [
+      {
+        "cluster_id": "0",
+        "n_reviews": 4,
+        "asin_total": 4,
+        "share_of_asin_pct": 100.0,
+        "is_low_confidence": true,
+        "local_keywords": [],
+        "avg_rating": 4.5,
+        "avg_sentiment": 0.875,
+        "avg_helpful": 451.75
+      }
+    ],
+    "B00ZS0G0PG": [
+      {
+        "cluster_id": "0",
+        "n_reviews": 4,
+        "asin_total": 4,
+        "share_of_asin_pct": 100.0,
+        "is_low_confidence": true,
+        "local_keywords": [],
+        "avg_rating": 4.5,
+        "avg_sentiment": 0.875,
+        "avg_helpful": 348.0
+      }
+    ],
+    "B010BWYDYA": [
+      {
+        "cluster_id": "0",
+        "n_reviews": 3,
+        "asin_total": 3,
+        "share_of_asin_pct": 100.0,
+        "is_low_confidence": true,
+        "local_keywords": [],
+        "avg_rating": 4.6667,
+        "avg_sentiment": 0.9167,
+        "avg_helpful": 515.3333
+      }
+    ],
+    "B010BWYP20": [
+      {
+        "cluster_id": "0",
+        "n_reviews": 3,
+        "asin_total": 3,
+        "share_of_asin_pct": 100.0,
+        "is_low_confidence": true,
+        "local_keywords": [],
+        "avg_rating": 2.6667,
+        "avg_sentiment": 0.4167,
+        "avg_helpful": 304.3333
+      }
+    ],
+    "B010EK1GOE": [
+      {
+        "cluster_id": "0",
+        "n_reviews": 3,
+        "asin_total": 3,
+        "share_of_asin_pct": 100.0,
+        "is_low_confidence": true,
+        "local_keywords": [],
+        "avg_rating": 4.0,
+        "avg_sentiment": 0.75,
+        "avg_helpful": 44.3333
+      }
+    ],
+    "B0117U82EM": [
+      {
+        "cluster_id": "0",
+        "n_reviews": 3,
+        "asin_total": 3,
+        "share_of_asin_pct": 100.0,
+        "is_low_confidence": true,
+        "local_keywords": [],
+        "avg_rating": 3.6667,
+        "avg_sentiment": 0.6667,
+        "avg_helpful": 175.6667
+      }
+    ],
+    "B0117U8JSG": [
+      {
+        "cluster_id": "0",
+        "n_reviews": 8,
+        "asin_total": 8,
+        "share_of_asin_pct": 100.0,
+        "is_low_confidence": false,
+        "local_keywords": [],
+        "avg_rating": 4.0,
+        "avg_sentiment": 0.75,
+        "avg_helpful": 52.25
+      }
+    ],
+    "B01A08E70K": [
+      {
+        "cluster_id": "0",
+        "n_reviews": 6,
+        "asin_total": 6,
+        "share_of_asin_pct": 100.0,
+        "is_low_confidence": false,
+        "local_keywords": [],
+        "avg_rating": 5.0,
+        "avg_sentiment": 1.0,
+        "avg_helpful": 244.1667
+      }
+    ],
+    "B01A08ECQY": [
+      {
+        "cluster_id": "0",
+        "n_reviews": 6,
+        "asin_total": 7,
+        "share_of_asin_pct": 85.71,
+        "is_low_confidence": false,
+        "local_keywords": [],
+        "avg_rating": 3.3333,
+        "avg_sentiment": 0.5833,
+        "avg_helpful": 15.6667
+      },
+      {
+        "cluster_id": "1",
+        "n_reviews": 1,
+        "asin_total": 7,
+        "share_of_asin_pct": 14.29,
+        "is_low_confidence": true,
+        "local_keywords": [],
+        "avg_rating": 5.0,
+        "avg_sentiment": 1.0,
+        "avg_helpful": 0.0
+      }
+    ],
+    "B01BH83OOM": [
+      {
+        "cluster_id": "1",
+        "n_reviews": 488,
+        "asin_total": 542,
+        "share_of_asin_pct": 90.04,
+        "is_low_confidence": false,
+        "local_keywords": [
+          "great",
+          "speaker",
+          "echo",
+          "tap",
+          "sound"
+        ],
+        "avg_rating": 4.5205,
+        "avg_sentiment": 0.8801,
+        "avg_helpful": 3.3443
+      },
+      {
+        "cluster_id": "4",
+        "n_reviews": 45,
+        "asin_total": 542,
+        "share_of_asin_pct": 8.3,
+        "is_low_confidence": false,
+        "local_keywords": [
+          "product",
+          "great",
+          "great product",
+          "use",
+          "sound"
+        ],
+        "avg_rating": 4.7111,
+        "avg_sentiment": 0.9278,
+        "avg_helpful": 0.0444
+      },
+      {
+        "cluster_id": "3",
+        "n_reviews": 6,
+        "asin_total": 542,
+        "share_of_asin_pct": 1.11,
+        "is_low_confidence": false,
+        "local_keywords": [
+          "amazon",
+          "worth",
+          "purchased",
+          "product",
+          "buy"
+        ],
+        "avg_rating": 4.3333,
+        "avg_sentiment": 0.8333,
+        "avg_helpful": 0.0
+      },
+      {
+        "cluster_id": "0",
+        "n_reviews": 2,
+        "asin_total": 542,
+        "share_of_asin_pct": 0.37,
+        "is_low_confidence": true,
+        "local_keywords": [],
+        "avg_rating": 4.5,
+        "avg_sentiment": 0.875,
+        "avg_helpful": 0.0
+      },
+      {
+        "cluster_id": "6",
+        "n_reviews": 1,
+        "asin_total": 542,
+        "share_of_asin_pct": 0.18,
+        "is_low_confidence": true,
+        "local_keywords": [],
+        "avg_rating": 4.0,
+        "avg_sentiment": 0.75,
+        "avg_helpful": 0.0
+      }
+    ],
+    "B01BRWH8G8": [
+      {
+        "cluster_id": "0",
+        "n_reviews": 3,
+        "asin_total": 3,
+        "share_of_asin_pct": 100.0,
+        "is_low_confidence": true,
+        "local_keywords": [],
+        "avg_rating": 4.6667,
+        "avg_sentiment": 0.9167,
+        "avg_helpful": 462.6667
+      }
+    ],
+    "B01E9AHU8Q": [
+      {
+        "cluster_id": "1",
+        "n_reviews": 5,
+        "asin_total": 7,
+        "share_of_asin_pct": 71.43,
+        "is_low_confidence": false,
+        "local_keywords": [],
+        "avg_rating": 2.8,
+        "avg_sentiment": 0.45,
+        "avg_helpful": 175.0
+      },
+      {
+        "cluster_id": "3",
+        "n_reviews": 2,
+        "asin_total": 7,
+        "share_of_asin_pct": 28.57,
+        "is_low_confidence": true,
+        "local_keywords": [],
+        "avg_rating": 5.0,
+        "avg_sentiment": 1.0,
+        "avg_helpful": 330.5
+      }
+    ],
+    "B01FWSVGQQ": [
+      {
+        "cluster_id": "1",
+        "n_reviews": 15,
+        "asin_total": 15,
+        "share_of_asin_pct": 100.0,
+        "is_low_confidence": false,
+        "local_keywords": [],
+        "avg_rating": 4.6667,
+        "avg_sentiment": 0.9167,
+        "avg_helpful": 93.6667
+      }
+    ],
+    "B01HC1S9HU": [
+      {
+        "cluster_id": "0",
+        "n_reviews": 16,
+        "asin_total": 22,
+        "share_of_asin_pct": 72.73,
+        "is_low_confidence": false,
+        "local_keywords": [
+          "cover",
+          "oasis",
+          "kindle",
+          "original",
+          "black"
+        ],
+        "avg_rating": 3.625,
+        "avg_sentiment": 0.6562,
+        "avg_helpful": 4.25
+      },
+      {
+        "cluster_id": "1",
+        "n_reviews": 6,
+        "asin_total": 22,
+        "share_of_asin_pct": 27.27,
+        "is_low_confidence": false,
+        "local_keywords": [
+          "color",
+          "excellent",
+          "product awesome",
+          "product",
+          "excellent product"
+        ],
+        "avg_rating": 4.6667,
+        "avg_sentiment": 0.9167,
+        "avg_helpful": 0.5
+      }
+    ],
+    "B01J2G4VBG": [
+      {
+        "cluster_id": "0",
+        "n_reviews": 15,
+        "asin_total": 22,
+        "share_of_asin_pct": 68.18,
+        "is_low_confidence": false,
+        "local_keywords": [
+          "charger",
+          "kindle",
+          "voyage",
+          "paperwhite",
+          "great"
+        ],
+        "avg_rating": 4.0667,
+        "avg_sentiment": 0.7667,
+        "avg_helpful": 54.6
+      },
+      {
+        "cluster_id": "1",
+        "n_reviews": 6,
+        "asin_total": 22,
+        "share_of_asin_pct": 27.27,
+        "is_low_confidence": false,
+        "local_keywords": [
+          "helpful",
+          "rate high",
+          "quality",
+          "rate",
+          "high quality"
+        ],
+        "avg_rating": 3.3333,
+        "avg_sentiment": 0.5833,
+        "avg_helpful": 1.1667
+      },
+      {
+        "cluster_id": "6",
+        "n_reviews": 1,
+        "asin_total": 22,
+        "share_of_asin_pct": 4.55,
+        "is_low_confidence": true,
+        "local_keywords": [],
+        "avg_rating": 5.0,
+        "avg_sentiment": 1.0,
+        "avg_helpful": 9.0
+      }
+    ],
+    "B01K8B8YA8": [
+      {
+        "cluster_id": "1",
+        "n_reviews": 13,
+        "asin_total": 13,
+        "share_of_asin_pct": 100.0,
+        "is_low_confidence": false,
+        "local_keywords": [],
+        "avg_rating": 4.6923,
+        "avg_sentiment": 0.9231,
+        "avg_helpful": 596.5385
+      }
+    ],
+    "B01KIOU214": [
+      {
+        "cluster_id": "1",
+        "n_reviews": 9,
+        "asin_total": 9,
+        "share_of_asin_pct": 100.0,
+        "is_low_confidence": false,
+        "local_keywords": [],
+        "avg_rating": 5.0,
+        "avg_sentiment": 1.0,
+        "avg_helpful": 574.2222
+      }
+    ],
+    "B01KIOU4EO": [
+      {
+        "cluster_id": "1",
+        "n_reviews": 7,
+        "asin_total": 7,
+        "share_of_asin_pct": 100.0,
+        "is_low_confidence": false,
+        "local_keywords": [],
+        "avg_rating": 4.1429,
+        "avg_sentiment": 0.7857,
+        "avg_helpful": 326.5714
+      }
+    ],
+    "B01KVZDFD2": [
+      {
+        "cluster_id": "0",
+        "n_reviews": 5,
+        "asin_total": 6,
+        "share_of_asin_pct": 83.33,
+        "is_low_confidence": false,
+        "local_keywords": [],
+        "avg_rating": 4.2,
+        "avg_sentiment": 0.8,
+        "avg_helpful": 77.0
+      },
+      {
+        "cluster_id": "1",
+        "n_reviews": 1,
+        "asin_total": 6,
+        "share_of_asin_pct": 16.67,
+        "is_low_confidence": true,
+        "local_keywords": [],
+        "avg_rating": 5.0,
+        "avg_sentiment": 1.0,
+        "avg_helpful": 37.0
+      }
+    ],
+    "B01LW1MS9C": [
+      {
+        "cluster_id": "1",
+        "n_reviews": 40,
+        "asin_total": 56,
+        "share_of_asin_pct": 71.43,
+        "is_low_confidence": false,
+        "local_keywords": [
+          "echo",
+          "dot",
+          "look",
+          "dots",
+          "great"
+        ],
+        "avg_rating": 4.85,
+        "avg_sentiment": 0.9625,
+        "avg_helpful": 101.1
+      },
+      {
+        "cluster_id": "0",
+        "n_reviews": 16,
+        "asin_total": 56,
+        "share_of_asin_pct": 28.57,
+        "is_low_confidence": false,
+        "local_keywords": [
+          "tight",
+          "major",
+          "major fan",
+          "skin",
+          "didn"
+        ],
+        "avg_rating": 4.25,
+        "avg_sentiment": 0.8125,
+        "avg_helpful": 176.375
+      }
+    ],
+    "B01M3ULMWP": [
+      {
+        "cluster_id": "0",
+        "n_reviews": 5,
+        "asin_total": 5,
+        "share_of_asin_pct": 100.0,
+        "is_low_confidence": false,
+        "local_keywords": [],
+        "avg_rating": 4.6,
+        "avg_sentiment": 0.9,
+        "avg_helpful": 536.8
+      }
+    ],
+    "B01M4NRFXX": [
+      {
+        "cluster_id": "0",
+        "n_reviews": 4,
+        "asin_total": 4,
+        "share_of_asin_pct": 100.0,
+        "is_low_confidence": true,
+        "local_keywords": [],
+        "avg_rating": 5.0,
+        "avg_sentiment": 1.0,
+        "avg_helpful": 204.5
+      }
+    ],
+    "B01M4NU4OM": [
+      {
+        "cluster_id": "0",
+        "n_reviews": 4,
+        "asin_total": 5,
+        "share_of_asin_pct": 80.0,
+        "is_low_confidence": true,
+        "local_keywords": [],
+        "avg_rating": 4.75,
+        "avg_sentiment": 0.9375,
+        "avg_helpful": 91.0
+      },
+      {
+        "cluster_id": "1",
+        "n_reviews": 1,
+        "asin_total": 5,
+        "share_of_asin_pct": 20.0,
+        "is_low_confidence": true,
+        "local_keywords": [],
+        "avg_rating": 5.0,
+        "avg_sentiment": 1.0,
+        "avg_helpful": 34.0
+      }
+    ],
+    "B01M71HRMY": [
+      {
+        "cluster_id": "0",
+        "n_reviews": 3,
+        "asin_total": 4,
+        "share_of_asin_pct": 75.0,
+        "is_low_confidence": true,
+        "local_keywords": [],
+        "avg_rating": 4.6667,
+        "avg_sentiment": 0.9167,
+        "avg_helpful": 398.0
+      },
+      {
+        "cluster_id": "1",
+        "n_reviews": 1,
+        "asin_total": 4,
+        "share_of_asin_pct": 25.0,
+        "is_low_confidence": true,
+        "local_keywords": [],
+        "avg_rating": 5.0,
+        "avg_sentiment": 1.0,
+        "avg_helpful": 151.0
+      }
+    ],
+    "B06XDD27LJ": [
+      {
+        "cluster_id": "1",
+        "n_reviews": 6,
+        "asin_total": 6,
+        "share_of_asin_pct": 100.0,
+        "is_low_confidence": false,
+        "local_keywords": [],
+        "avg_rating": 4.8333,
+        "avg_sentiment": 0.9583,
+        "avg_helpful": 72.0
+      }
+    ],
+    "B0711C7WL2": [
+      {
+        "cluster_id": "0",
+        "n_reviews": 9,
+        "asin_total": 13,
+        "share_of_asin_pct": 69.23,
+        "is_low_confidence": false,
+        "local_keywords": [],
+        "avg_rating": 4.5556,
+        "avg_sentiment": 0.8889,
+        "avg_helpful": 1.5556
+      },
+      {
+        "cluster_id": "1",
+        "n_reviews": 3,
+        "asin_total": 13,
+        "share_of_asin_pct": 23.08,
+        "is_low_confidence": true,
+        "local_keywords": [],
+        "avg_rating": 4.6667,
+        "avg_sentiment": 0.9167,
+        "avg_helpful": 1.3333
+      },
+      {
+        "cluster_id": "6",
+        "n_reviews": 1,
+        "asin_total": 13,
+        "share_of_asin_pct": 7.69,
+        "is_low_confidence": true,
+        "local_keywords": [],
+        "avg_rating": 5.0,
+        "avg_sentiment": 1.0,
+        "avg_helpful": 2.0
+      }
+    ],
+    "B0716JZKLT": [
+      {
+        "cluster_id": "0",
+        "n_reviews": 8,
+        "asin_total": 12,
+        "share_of_asin_pct": 66.67,
+        "is_low_confidence": false,
+        "local_keywords": [],
+        "avg_rating": 5.0,
+        "avg_sentiment": 1.0,
+        "avg_helpful": 0.75
+      },
+      {
+        "cluster_id": "1",
+        "n_reviews": 4,
+        "asin_total": 12,
+        "share_of_asin_pct": 33.33,
+        "is_low_confidence": true,
+        "local_keywords": [],
+        "avg_rating": 5.0,
+        "avg_sentiment": 1.0,
+        "avg_helpful": 0.75
+      }
+    ],
+    "B07194GPJV": [
+      {
+        "cluster_id": "0",
+        "n_reviews": 26,
+        "asin_total": 27,
+        "share_of_asin_pct": 96.3,
+        "is_low_confidence": false,
+        "local_keywords": [],
+        "avg_rating": 3.7308,
+        "avg_sentiment": 0.6827,
+        "avg_helpful": 4.6154
+      },
+      {
+        "cluster_id": "1",
+        "n_reviews": 1,
+        "asin_total": 27,
+        "share_of_asin_pct": 3.7,
+        "is_low_confidence": true,
+        "local_keywords": [],
+        "avg_rating": 5.0,
+        "avg_sentiment": 1.0,
+        "avg_helpful": 2.0
+      }
+    ],
+    "B071NMTDHR": [
+      {
+        "cluster_id": "0",
+        "n_reviews": 18,
+        "asin_total": 18,
+        "share_of_asin_pct": 100.0,
+        "is_low_confidence": false,
+        "local_keywords": [],
+        "avg_rating": 3.5556,
+        "avg_sentiment": 0.6389,
+        "avg_helpful": 22.6667
+      }
+    ]
   },
   "decision_tree_rules": "|--- colors_Black <= 0.50\n|   |--- class: 0\n|--- colors_Black >  0.50\n|   |--- reviews.numHelpful <= 5.50\n|   |   |--- weight_1.75 lbs <= 0.50\n|   |   |   |--- class: 0\n|   |   |--- weight_1.75 lbs >  0.50\n|   |   |   |--- class: 1\n|   |--- reviews.numHelpful >  5.50\n|   |   |--- weight_1.75 lbs <= 0.50\n|   |   |   |--- class: 3\n|   |   |--- weight_1.75 lbs >  0.50\n|   |   |   |--- class: 0\n",
   "feature_importance": {
