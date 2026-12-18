@@ -1,0 +1,221 @@
+{
+  "metadata": {
+    "n_samples": 1597,
+    "n_clusters": 8,
+    "n_numeric_features": 3,
+    "n_categorical_features": 5,
+    "n_text_features": 2,
+    "training_metrics": {
+      "algorithm": "GMM",
+      "estimated_clusters": 8,
+      "silhouette_score": 0.800599301852448,
+      "calinski_harabasz_index": 5991.35375160906,
+      "n_valid_samples": 1597,
+      "n_merged_samples": 0,
+      "cluster_sizes": {
+        "0": 492,
+        "1": 631,
+        "2": 59,
+        "3": 275,
+        "4": 47,
+        "5": 42,
+        "6": 19,
+        "7": 32
+      }
+    }
+  },
+  "feature_lists": {
+    "numeric": [
+      "reviews.numHelpful",
+      "reviews.rating",
+      "Feature_Sentiment_Score"
+    ],
+    "categorical": [
+      "brand",
+      "colors",
+      "dimension",
+      "reviews.doRecommend",
+      "weight"
+    ],
+    "text": [
+      "reviews.text",
+      "reviews.title"
+    ]
+  },
+  "cluster_profiles": {
+    "0": {
+      "size": 492,
+      "pct": 30.81,
+      "is_small": false,
+      "over_indexed": {
+        "reviews.numHelpful": {
+          "value": 89.5467,
+          "index": 190.1
+        }
+      },
+      "under_indexed": {},
+      "dominant_categories": {},
+      "keywords": [
+        "kindle",
+        "tablet",
+        "hdx",
+        "hd",
+        "screen"
+      ]
+    },
+    "1": {
+      "size": 631,
+      "pct": 39.51,
+      "is_small": false,
+      "over_indexed": {},
+      "under_indexed": {
+        "reviews.numHelpful": {
+          "value": 37.8574,
+          "index": 80.4
+        }
+      },
+      "dominant_categories": {},
+      "keywords": [
+        "echo",
+        "tap",
+        "great",
+        "speaker",
+        "alexa"
+      ]
+    },
+    "2": {
+      "size": 59,
+      "pct": 3.69,
+      "is_small": false,
+      "over_indexed": {},
+      "under_indexed": {
+        "reviews.rating": {
+          "value": 3.7119,
+          "index": 82.0
+        },
+        "Feature_Sentiment_Score": {
+          "value": 0.678,
+          "index": 76.9
+        },
+        "reviews.numHelpful": {
+          "value": 16.3729,
+          "index": 34.8
+        }
+      },
+      "dominant_categories": {},
+      "keywords": [
+        "buds",
+        "headphones",
+        "sound",
+        "range",
+        "don"
+      ]
+    },
+    "3": {
+      "size": 275,
+      "pct": 17.22,
+      "is_small": false,
+      "over_indexed": {},
+      "under_indexed": {
+        "reviews.numHelpful": {
+          "value": 18.5236,
+          "index": 39.3
+        }
+      },
+      "dominant_categories": {},
+      "keywords": [
+        "tv",
+        "amazon",
+        "roku",
+        "prime",
+        "content"
+      ]
+    },
+    "4": {
+      "size": 47,
+      "pct": 2.94,
+      "is_small": false,
+      "over_indexed": {},
+      "under_indexed": {
+        "reviews.numHelpful": {
+          "value": 0.0426,
+          "index": 0.1
+        }
+      },
+      "dominant_categories": {},
+      "keywords": [
+        "product",
+        "great",
+        "great product",
+        "tap",
+        "music"
+      ]
+    },
+    "5": {
+      "size": 42,
+      "pct": 2.63,
+      "is_small": false,
+      "over_indexed": {},
+      "under_indexed": {
+        "reviews.numHelpful": {
+          "value": 0.0,
+          "index": 0.0
+        }
+      },
+      "dominant_categories": {},
+      "keywords": [
+        "headphones",
+        "magnets",
+        "earbuds",
+        "ears",
+        "tangle"
+      ]
+    },
+    "6": {
+      "size": 19,
+      "pct": 1.19,
+      "is_small": false,
+      "over_indexed": {},
+      "under_indexed": {
+        "reviews.numHelpful": {
+          "value": 0.5789,
+          "index": 1.2
+        }
+      },
+      "dominant_categories": {},
+      "keywords": [
+        "kindle",
+        "hdx",
+        "amazon",
+        "great",
+        "product"
+      ]
+    },
+    "7": {
+      "size": 32,
+      "pct": 2.0,
+      "is_small": false,
+      "over_indexed": {},
+      "under_indexed": {
+        "reviews.numHelpful": {
+          "value": 37.75,
+          "index": 80.1
+        }
+      },
+      "dominant_categories": {},
+      "keywords": [
+        "headphones",
+        "earpods",
+        "like",
+        "set",
+        "say"
+      ]
+    }
+  },
+  "decision_tree_rules": "|--- colors_Black <= 0.50\n|   |--- class: 0\n|--- colors_Black >  0.50\n|   |--- reviews.numHelpful <= 5.50\n|   |   |--- weight_1.75 lbs <= 0.50\n|   |   |   |--- class: 0\n|   |   |--- weight_1.75 lbs >  0.50\n|   |   |   |--- class: 1\n|   |--- reviews.numHelpful >  5.50\n|   |   |--- weight_1.75 lbs <= 0.50\n|   |   |   |--- class: 3\n|   |   |--- weight_1.75 lbs >  0.50\n|   |   |   |--- class: 0\n",
+  "feature_importance": {
+    "reviews.numHelpful": 0.316118033739204,
+    "colors_Black": 0.312354468283672,
+    "weight_1.75 lbs": 0.37152749797712387
+  }
+}

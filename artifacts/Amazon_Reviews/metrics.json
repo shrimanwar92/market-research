@@ -1,14 +1,42 @@
 {
     "algorithm": "GMM",
+    "config": {
+        "min_cluster_size": 10,
+        "max_clusters": 12,
+        "pca_components": 4
+    },
     "n_samples": 1597,
     "n_features": 40,
+    "n_valid_samples": 1597,
+    "n_merged_samples": 0,
     "estimated_clusters": 8,
     "silhouette_score": 0.800599301852448,
     "calinski_harabasz_index": 5991.35375160906,
+    "cluster_sizes": {
+        "0": 492,
+        "1": 631,
+        "2": 59,
+        "3": 275,
+        "4": 47,
+        "5": 42,
+        "6": 19,
+        "7": 32
+    },
     "algo_specific_metrics": {
+        "initial_k": 8,
+        "final_clusters": 8,
         "minimized_bic_score": 20486.285985968876,
         "converged": true,
-        "best_k": 8,
-        "pca_variance_explained": 0.7777725796661422
+        "pca_variance_explained": 0.7777725796661422,
+        "cluster_sizes": {
+            "0": 492,
+            "1": 631,
+            "2": 59,
+            "3": 275,
+            "4": 47,
+            "5": 42,
+            "6": 19,
+            "7": 32
+        }
     }
 }
