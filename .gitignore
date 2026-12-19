@@ -6,4 +6,5 @@ get_data.py
 dataset
 .pipeline_cache
 .vscode
-.python-version
+.python-version.venv/Lib/site-packages/llvmlite/binding/llvmlite.dll
+onnx/twitter_sentiment/model.onnx

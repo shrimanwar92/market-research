@@ -3,6 +3,7 @@ import os
 import numpy as np
 import onnxruntime as ort
 from transformers import AutoTokenizer
+from typing import Optional, List, Dict, Any, Tuple
 
 # -----------------------------------------------------------------------------
 # Base Configuration
@@ -138,6 +139,55 @@ def get_onnx_model():
     )
 
     return tokenizer, ort_session
+
+
+def get_twitter_sentiment_model(model_dir: Optional[Path] = None) -> Tuple[AutoTokenizer, ort.InferenceSession, Dict[str, int]]:
+    """
+    Load ONNX Twitter sentiment model.
+    
+    Args:
+        model_dir: Path to model directory. If None, uses current_dir/onnx/twitter_sentiment
+        
+    Returns:
+        tokenizer: HuggingFace tokenizer
+        session: ONNX Runtime session
+        label_map: Dictionary mapping output indices to sentiment labels
+    """
+    if model_dir is None:
+        model_dir = current_dir / "onnx" / "twitter_sentiment"
+    
+    print(f"📁 Loading Twitter sentiment model from: {model_dir}")
+    print("🖥️ Initializing ONNX Runtime on CPU...")
+    
+    # Load tokenizer
+    tokenizer = AutoTokenizer.from_pretrained(model_dir, local_files_only=True)
+    
+    # Load ONNX session
+    session = ort.InferenceSession(
+        str(model_dir / "model.onnx"),
+        providers=["CPUExecutionProvider"]
+    )
+    
+    # Inspect model to determine label mapping
+    # Common Twitter sentiment models: cardiffnlp/twitter-roberta-base-sentiment
+    outputs = session.get_outputs()
+    print(f"📊 Model outputs: {[o.name for o in outputs]}")
+    
+    # Standard label map for twitter-roberta-base-sentiment
+    # Adjust if your model uses different labels
+    label_map = {0: "negative", 1: "neutral", 2: "positive"}
+    
+    # Try to infer from model config if available
+    config_path = model_dir / "config.json"
+    if config_path.exists():
+        import json
+        with open(config_path, "r") as f:
+            config = json.load(f)
+        if "id2label" in config:
+            label_map = {int(k): v for k, v in config["id2label"].items()}
+            print(f"🏷️  Loaded labels from config: {label_map}")
+    
+    return tokenizer, session, label_map
 
 
 def get_bedrock_client():
