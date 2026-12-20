@@ -7,6 +7,10 @@ import sys
 from typing import Dict, List, Any, Optional
 from sklearn.tree import DecisionTreeClassifier, export_text
 from sklearn.feature_extraction.text import TfidfVectorizer
+sys.path.append(
+    os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+)
+from constants import GOLD_MAPPED_DATASET_PATH, MODEL_METRICS_REPORT, CLUSTER_PROFILE_PATH
 
 
 def _detect_asin_col(df: pd.DataFrame, asin_col: Optional[str] = None) -> Optional[str]:
@@ -481,12 +485,6 @@ def auto_profile_clusters(
 # ==============================================================================
 
 if __name__ == "__main__":
-    sys.path.append(
-        os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-    )
-
-    from constants import GOLD_MAPPED_DATASET_PATH, MODEL_METRICS_REPORT, CLUSTER_PROFILE_PATH
-
     df = pd.read_parquet(GOLD_MAPPED_DATASET_PATH)
     training_metrics = None
     if os.path.exists(MODEL_METRICS_REPORT):
