@@ -97,6 +97,7 @@ FEATURE_PIPELINE_PATH = MODEL_PATH / "feature_pipeline.joblib"
 BEST_MODEL_PATH = MODEL_PATH / "model.joblib"
 CLEANING_PIPELINE_PATH = MODEL_PATH / "cleaning_pipeline.joblib"
 CLUSTER_EMBEDDINGS_PATH = MODEL_PATH / "cluster_embeddings.joblib"
+GOLD_MAPPED_DATASET_WITH_SENTIMENT_PATH = MODEL_PATH / "gold_mapping_with_sentiment.parquet"
 
 # -----------------------------------------------------------------------------
 # Metadata Artifacts

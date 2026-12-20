@@ -12,15 +12,53 @@ import pandas as pd
 # Add repo root to path
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
-from constants import GOLD_MAPPED_DATASET_PATH, get_twitter_sentiment_model
+from constants import GOLD_MAPPED_DATASET_PATH, GOLD_MAPPED_DATASET_WITH_SENTIMENT_PATH, get_twitter_sentiment_model
 from utils import Utils
 
+from enum import Enum
 
-class ReviewColumn(str, Enum):
-    """Configurable column names for review datasets."""
 
-    TEXT = "reviews.text"
-    TITLE = "reviews.title"
+class SentimentLabel(str, Enum):
+    NEGATIVE = "negative"
+    NEUTRAL = "neutral"
+    POSITIVE = "positive"
+
+    @property
+    def short_name(self) -> str:
+        return {
+            SentimentLabel.NEGATIVE: "neg",
+            SentimentLabel.NEUTRAL: "neu",
+            SentimentLabel.POSITIVE: "pos",
+        }[self]
+
+
+ID_TO_SENTIMENT = {
+    0: SentimentLabel.NEGATIVE,
+    1: SentimentLabel.NEUTRAL,
+    2: SentimentLabel.POSITIVE,
+}
+
+RAW_LABEL_TO_SENTIMENT = {
+    "LABEL_0": SentimentLabel.NEGATIVE,
+    "LABEL_1": SentimentLabel.NEUTRAL,
+    "LABEL_2": SentimentLabel.POSITIVE,
+    "negative": SentimentLabel.NEGATIVE,
+    "neutral": SentimentLabel.NEUTRAL,
+    "positive": SentimentLabel.POSITIVE,
+}
+
+def resolve_sentiment(idx: int, label_map: dict | None = None) -> SentimentLabel | None:
+    if idx in ID_TO_SENTIMENT:
+        return ID_TO_SENTIMENT[idx]
+
+    if label_map:
+        raw = str(label_map.get(idx, "")).strip()
+        if raw in RAW_LABEL_TO_SENTIMENT:
+            return RAW_LABEL_TO_SENTIMENT[raw]
+        if raw.upper() in RAW_LABEL_TO_SENTIMENT:
+            return RAW_LABEL_TO_SENTIMENT[raw.upper()]
+
+    return None
 
 
 class TwitterSentimentAnalyzer:
@@ -94,7 +132,7 @@ class TwitterSentimentAnalyzer:
     def add_sentiment_columns(
         self,
         df: pd.DataFrame,
-        text_col: str = ReviewColumn.TEXT,
+        text_col: str,
         prefix: str = "twitter",
     ) -> pd.DataFrame:
         """
@@ -103,9 +141,6 @@ class TwitterSentimentAnalyzer:
         Columns added:
         - {prefix}_sentiment_label: negative/neutral/positive
         - {prefix}_sentiment_score: confidence (max probability)
-        - {prefix}_sentiment_neg: negative probability
-        - {prefix}_sentiment_neu: neutral probability
-        - {prefix}_sentiment_pos: positive probability
         """
         text_col = text_col.value if isinstance(text_col, Enum) else text_col
         df = df.copy()
@@ -123,20 +158,15 @@ class TwitterSentimentAnalyzer:
         pred_indices = probs.argmax(axis=1)
         pred_scores = probs.max(axis=1)
 
-        # Map to labels
-        labels = [self.label_map.get(idx, f"class_{idx}") for idx in pred_indices]
+        labels = []
+        for idx in pred_indices:
+            sentiment = resolve_sentiment(int(idx), self.label_map)
+            labels.append(
+                sentiment.value if sentiment else str(self.label_map.get(int(idx), f"class_{idx}"))
+            )
 
-        # Add columns
         df[f"{prefix}_sentiment_label"] = labels
         df[f"{prefix}_sentiment_score"] = pred_scores
-
-        # Add per-class probabilities (assuming 3-class: neg, neu, pos)
-        if probs.shape[1] == 3:
-            # Sort columns by label order to ensure correct mapping
-            sorted_labels = sorted(self.label_map.items())  # [(0, 'negative'), (1, 'neutral'), (2, 'positive')]
-            for idx, label in sorted_labels:
-                if idx < probs.shape[1]:
-                    df[f"{prefix}_sentiment_{label[:3]}"] = probs[:, idx]
 
         # Summary
         print(f"\n📊 Sentiment Distribution:")
@@ -146,24 +176,15 @@ class TwitterSentimentAnalyzer:
         return df
 
 
-def run_twitter_sentiment_enrichment(
-    dataset_path: Path = GOLD_MAPPED_DATASET_PATH,
-    text_col: str = ReviewColumn.TEXT,
-    title_col: Optional[str] = ReviewColumn.TITLE,
-):
+def run_twitter_sentiment_enrichment(df: pd.DataFrame, text_col: str, title_col: Optional[str]):
     """
     Main pipeline: Add Twitter sentiment to gold mapped dataset.
     """
     text_col = text_col.value if isinstance(text_col, Enum) else text_col
     title_col = title_col.value if isinstance(title_col, Enum) else title_col
-
+    
     print("🐦 Twitter Sentiment Enrichment Pipeline")
     print("=" * 60)
-
-    # Load gold mapped dataset (has Cluster from training)
-    df = pd.read_parquet(dataset_path)
-    print(f"📂 Loaded: {dataset_path}")
-    print(f"   Shape: {df.shape}")
 
     # Initialize analyzer
     analyzer = TwitterSentimentAnalyzer()
@@ -186,9 +207,8 @@ def run_twitter_sentiment_enrichment(
         df = analyzer.add_sentiment_columns(df, text_col=title_col, prefix="twitter_title")
 
     # Save enriched dataset
-    output_path = str(dataset_path).replace(".parquet", "_with_sentiment.parquet")
-    Utils.save_to_parquet(df, output_path)
-    print(f"\n💾 Saved: {output_path}")
+    Utils.save_to_parquet(df, GOLD_MAPPED_DATASET_WITH_SENTIMENT_PATH)
+    print(f"\n💾 Saved: {GOLD_MAPPED_DATASET_WITH_SENTIMENT_PATH}")
 
     # Save summary
     summary = {
@@ -200,7 +220,7 @@ def run_twitter_sentiment_enrichment(
         "avg_confidence": float(df["twitter_sentiment_score"].mean()),
     }
 
-    summary_path = output_path.replace(".parquet", "_summary.json")
+    summary_path = GOLD_MAPPED_DATASET_WITH_SENTIMENT_PATH.replace(".parquet", "_summary.json")
     with open(summary_path, "w") as f:
         json.dump(summary, f, indent=2)
     print(f"💾 Summary: {summary_path}")
@@ -210,4 +230,16 @@ def run_twitter_sentiment_enrichment(
 
 
 if __name__ == "__main__":
-    run_twitter_sentiment_enrichment()
+    class ReviewColumn(str, Enum):
+        TEXT = "reviews.text"
+        TITLE = "reviews.title"
+
+    # Load gold mapped dataset (has Cluster from training)
+    df = pd.read_parquet(GOLD_MAPPED_DATASET_PATH)
+    print(f"📂 Loaded data. Shape: {df.shape}")
+    
+    run_twitter_sentiment_enrichment(
+        df,
+        ReviewColumn.TEXT,
+        ReviewColumn.TITLE
+    )

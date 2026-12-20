@@ -5,15 +5,13 @@
   "sentiment_columns": [
     "twitter_sentiment_label",
     "twitter_sentiment_score",
-    "twitter_sentiment_LAB",
     "twitter_title_sentiment_label",
-    "twitter_title_sentiment_score",
-    "twitter_title_sentiment_LAB"
+    "twitter_title_sentiment_score"
   ],
   "distribution": {
-    "LABEL_2": 1247,
-    "LABEL_0": 189,
-    "LABEL_1": 161
+    "positive": 1247,
+    "negative": 189,
+    "neutral": 161
   },
   "avg_confidence": 0.8140577077865601
 }
