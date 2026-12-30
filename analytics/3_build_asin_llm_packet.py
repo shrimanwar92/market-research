@@ -34,11 +34,10 @@ def _const(*names: str, default=None):
     return default
 
 
-SCHEMA_VERSION = "3.0"
+SCHEMA_VERSION = "3.1"
 TEXT_LIMIT = 900
 MIN_TEXT_CHARS = 40
 LOW_SAMPLE_N = 30
-HELPFUL_WEIGHT = 0.15
 NEAR_DUP_JACCARD = 0.6
 
 
@@ -47,6 +46,7 @@ class DatasetColumns(str, Enum):
     review_col = "reviews.text"
     sentiment_col = "twitter_sentiment_label"
     cluster_col = "Cluster"
+    rating_col = "reviews.rating"
 
 
 PROMPT_TEMPLATE = """Write a feedback brief from this frozen packet (<entity>_llm_packet.json).
@@ -71,6 +71,11 @@ _CONTRAST = re.compile(
     re.IGNORECASE,
 )
 _SENT_SPLIT = re.compile(r"(?<=[.!?])\s+")
+
+
+def _col_name(cols: type[DatasetColumns], member: str) -> str | None:
+    entry = getattr(cols, member, None)
+    return entry.value if isinstance(entry, Enum) else entry
 
 
 def _slugify(value: str) -> str:
@@ -128,7 +133,6 @@ def _to_month(series: pd.Series) -> pd.Series:
 def load_inputs(
     sentiment_path: str | os.PathLike,
     centroids_payload: dict,
-    cols: type[DatasetColumns],
     features_path: str | os.PathLike | None = None,
     join_key: str | None = None,
 ) -> tuple[pd.DataFrame, bool]:
@@ -203,12 +207,13 @@ def _diverse_head(df: pd.DataFrame, k: int) -> pd.DataFrame:
     return df.loc[chosen]
 
 
-def _quote(row: pd.Series, text_limit: int = TEXT_LIMIT) -> dict:
+def _quote(row: pd.Series, has_rating: bool, text_limit: int = TEXT_LIMIT) -> dict:
     text = row["_text"]
     truncated = len(text) > text_limit
     visible = text[:text_limit]
     quote = {
         "review_id": int(row["_row_id"]),
+        "rating": None if (not has_rating or pd.isna(row["_rating"])) else float(row["_rating"]),
         "sentiment": row["_sentiment"],
         "month": row["_month"] if isinstance(row["_month"], str) else None,
         "cluster": int(row["_cluster"]),
@@ -233,6 +238,8 @@ def prepare_dataframe(
         if col.value not in df.columns:
             raise KeyError(f"Required column '{col.value}' is missing from DataFrame.")
 
+    rating_col = _col_name(cols, "rating_col")
+    has_rating = bool(rating_col and rating_col in df.columns)
     date_col = _find_date_col(df)
 
     d = pd.DataFrame(index=df.index)
@@ -241,6 +248,7 @@ def prepare_dataframe(
     d["_text"] = df[cols.review_col.value].map(_clean_text)
     d["_cluster"] = pd.to_numeric(df[cols.cluster_col.value], errors="coerce").fillna(-1).astype(int)
     d["_sentiment"] = df[cols.sentiment_col.value].map(_normalize_sentiment)
+    d["_rating"] = pd.to_numeric(df[rating_col], errors="coerce") if has_rating else np.nan
     d["_month"] = _to_month(df[date_col]) if date_col else None
 
     dists, distance_space = _centroid_distances(df, centroids_payload, cols.cluster_col.value, use_umap_only)
@@ -254,13 +262,18 @@ def prepare_dataframe(
 
     d["_key"] = d["_entity_id"] + "||" + d["_text_norm"]
     d = d.sort_values(["_dist", "_row_id"], ascending=[True, True], na_position="last")
-    agg = d.groupby("_key", sort=False).agg(_dup=("_row_id", "size"))
+    agg = d.groupby("_key", sort=False).agg(
+        _dup=("_row_id", "size"),
+        _rating_mean=("_rating", "mean"),
+    )
     u = d.drop_duplicates("_key", keep="first").set_index("_key").join(agg).reset_index(drop=True)
+    u["_rating"] = u["_rating_mean"]
 
     med = u.groupby("_cluster")["_dist"].transform("median").replace(0, 1.0).fillna(1.0)
     u["_score"] = u["_dist"] / med
     u["_entity_raw_rows"] = u["_entity_id"].map(raw_rows).fillna(0).astype(int)
     u["_entity_empty_rows"] = u["_entity_id"].map(empty_rows).fillna(0).astype(int)
+    u.attrs["has_rating"] = has_rating
     return u, distance_space
 
 
@@ -281,6 +294,7 @@ def build_llm_packet(
     n = len(p)
     dated = p[p["_month"].notna()]
     months = sorted(dated["_month"].unique()) if len(dated) else []
+    has_rating = bool(prepared.attrs.get("has_rating", False) and p["_rating"].notna().any())
 
     monthly_summary = []
     if len(dated):
@@ -288,6 +302,7 @@ def build_llm_packet(
             dated.groupby("_month")
             .agg(
                 n=("_row_id", "size"),
+                avg_rating=("_rating", "mean"),
                 negative=("_sentiment", lambda s: int((s == "negative").sum())),
                 neutral=("_sentiment", lambda s: int((s == "neutral").sum())),
                 positive=("_sentiment", lambda s: int((s == "positive").sum())),
@@ -299,11 +314,14 @@ def build_llm_packet(
             {
                 "month": m,
                 "n": int(cnt),
+                "avg_rating": None if (not has_rating or pd.isna(avg)) else round(float(avg), 4),
                 "negative": int(neg),
                 "neutral": int(neu),
                 "positive": int(pos),
             }
-            for m, cnt, neg, neu, pos in msum[["_month", "n", "negative", "neutral", "positive"]].itertuples(index=False)
+            for m, cnt, avg, neg, neu, pos in msum[
+                ["_month", "n", "avg_rating", "negative", "neutral", "positive"]
+            ].itertuples(index=False)
         ]
 
     facts = {
@@ -312,6 +330,7 @@ def build_llm_packet(
         "raw_row_count": int(p["_entity_raw_rows"].iloc[0]),
         "copies_merged": int(p["_dup"].sum() - n),
         "empty_text_rows_dropped": int(p["_entity_empty_rows"].iloc[0]),
+        "avg_rating": round(float(p["_rating"].mean()), 4) if has_rating else None,
         "sentiment_counts": {k: int(v) for k, v in p["_sentiment"].value_counts().items()},
         "cluster_counts": {str(k): int(v) for k, v in p["_cluster"].value_counts().sort_index().items()},
         "months": months,
@@ -334,7 +353,7 @@ def build_llm_packet(
     for sent in sorted(eligible["_sentiment"].unique()):
         rows = _diverse_head(eligible[eligible["_sentiment"] == sent], 6)
         if not rows.empty:
-            evidence[sent] = [_quote(row, text_limit) for _, row in rows.iterrows()]
+            evidence[sent] = [_quote(row, has_rating, text_limit) for _, row in rows.iterrows()]
 
     monthly_reps: dict[str, dict[str, list[dict]]] = {}
     dated_elig = dated[dated["_text"].str.len() >= MIN_TEXT_CHARS]
@@ -345,7 +364,7 @@ def build_llm_packet(
         for sent in sorted(mg["_sentiment"].unique()):
             rows = _diverse_head(mg[mg["_sentiment"] == sent], per_month)
             if not rows.empty:
-                bucket[sent] = [_quote(row, text_limit) for _, row in rows.iterrows()]
+                bucket[sent] = [_quote(row, has_rating, text_limit) for _, row in rows.iterrows()]
         if bucket:
             monthly_reps[str(month)] = bucket
 
@@ -374,7 +393,6 @@ def main() -> None:
     df, has_umap = load_inputs(
         GOLD_MAPPED_DATASET_WITH_SENTIMENT_PATH,
         centroids_payload,
-        cols=DatasetColumns,
         features_path=features_path,
         join_key=join_key,
     )

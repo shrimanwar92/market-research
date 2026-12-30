@@ -1,28 +1,22 @@
 {
-    "schema_version": "2.1",
-    "asin": "B00QJDU3KY",
-    "prompt": "Write a product-feedback brief from this frozen packet (<asin>_llm_packet.json).\nRules:\n1. Use only numbers from `facts` verbatim.\n2. Cite review IDs like [#123] from `monthly_representatives`, `evidence`, or `extra_contrast_snippets`.\n3. `polarity` (when rating is present) is the sentiment of record; `model_sentiment` is the raw label.\n4. Do not treat clusters as topics.\n5. Read `data_quality` first and call out low samples, missing negatives, or truncated quotes.\n",
+    "schema_version": "3.1",
+    "entity_id": "B00QJDU3KY",
+    "prompt": "Write a feedback brief from this frozen packet (<entity>_llm_packet.json).\nRules:\n1. Use only numbers from `facts` verbatim.\n2. Cite review IDs like [#123] from `monthly_representatives`, `evidence`, or `extra_contrast_snippets`.\n3. Do not treat clusters as topics.\n4. Read `data_quality` first and call out low samples, missing negatives, or truncated quotes.\n",
     "data_quality": {
         "low_sample": true,
         "no_negative_reviews": true,
         "undated_reviews_share_high": false,
-        "sentiment_vs_rating_conflicts": 0,
-        "rating_conflicts_after_dedupe": 0,
-        "titles_with_scrape_residue": 4,
         "quotes_truncated_possible": true,
         "distance_space": "shared_features_standardized"
     },
     "facts": {
-        "product_name": "Kindle Paperwhite",
+        "entity_id": "B00QJDU3KY",
         "review_count": 19,
         "raw_row_count": 23,
         "copies_merged": 4,
         "empty_text_rows_dropped": 0,
-        "polarity_counts": {
-            "positive": 17,
-            "neutral": 2
-        },
-        "model_sentiment_counts": {
+        "avg_rating": 4.7719,
+        "sentiment_counts": {
             "positive": 15,
             "neutral": 4
         },
@@ -43,45 +37,51 @@
                 "month": "2014-07",
                 "n": 10,
                 "avg_rating": 4.6,
-                "negative_count": 0
+                "negative": 0,
+                "neutral": 2,
+                "positive": 8
             },
             {
                 "month": "2015-07",
                 "n": 4,
-                "avg_rating": 5.0,
-                "negative_count": 0
+                "avg_rating": 4.9167,
+                "negative": 0,
+                "neutral": 1,
+                "positive": 3
             },
             {
                 "month": "2015-08",
                 "n": 2,
                 "avg_rating": 5.0,
-                "negative_count": 0
+                "negative": 0,
+                "neutral": 0,
+                "positive": 2
             },
             {
                 "month": "2015-09",
                 "n": 1,
                 "avg_rating": 5.0,
-                "negative_count": 0
+                "negative": 0,
+                "neutral": 0,
+                "positive": 1
             },
             {
                 "month": "2016-08",
                 "n": 1,
                 "avg_rating": 5.0,
-                "negative_count": 0
+                "negative": 0,
+                "neutral": 1,
+                "positive": 0
             },
             {
                 "month": "2017-06",
                 "n": 1,
                 "avg_rating": 5.0,
-                "negative_count": 0
+                "negative": 0,
+                "neutral": 0,
+                "positive": 1
             }
-        ],
-        "avg_rating": 4.7895,
-        "rating_distribution": {
-            "4": 4,
-            "5": 15
-        },
-        "avg_feature_sentiment_score": 0.9342
+        ]
     },
     "monthly_representatives": {
         "2014-07": {
@@ -89,52 +89,37 @@
                 {
                     "review_id": 16,
                     "rating": 4.0,
-                    "polarity": "neutral",
-                    "model_sentiment": "neutral",
+                    "sentiment": "neutral",
                     "month": "2014-07",
                     "cluster": 0,
                     "centroid_distance": 0.9788,
-                    "helpful_votes": 0,
                     "copies_merged": 1,
-                    "rating_conflict": false,
-                    "title": "Un plaisir",
                     "text": "Vraiment bon petit appareil , lger et facile d emploiJ ai hte de m en servir sur les plages cet hiverBelle bibliothque de livres disponiblesBon achat en bref",
-                    "text_truncated": false,
-                    "feature_sentiment_score": 0.75
+                    "text_truncated": false
                 },
                 {
                     "review_id": 18,
                     "rating": 4.0,
-                    "polarity": "neutral",
-                    "model_sentiment": "neutral",
+                    "sentiment": "neutral",
                     "month": "2014-07",
                     "cluster": 1,
                     "centroid_distance": 0.9364,
-                    "helpful_votes": 0,
                     "copies_merged": 1,
-                    "rating_conflict": false,
-                    "title": "Trs utile",
                     "text": "Trs heureux que les livres soient sur Icloud. Aprs m'tre fait voler, c'est bien de pouvoir retrouver tous mes livres avec toutes les notes que j'avais prises.",
-                    "text_truncated": false,
-                    "feature_sentiment_score": 0.75
+                    "text_truncated": false
                 }
             ],
             "positive": [
                 {
                     "review_id": 14,
                     "rating": 5.0,
-                    "polarity": "positive",
-                    "model_sentiment": "positive",
+                    "sentiment": "positive",
                     "month": "2014-07",
                     "cluster": 0,
                     "centroid_distance": 0.949,
-                    "helpful_votes": 0,
                     "copies_merged": 1,
-                    "rating_conflict": false,
-                    "title": "Superb reading device - but which one's best for you",
                     "text": "This is a review of the Kindle Paperwhite launched July 2015. Essentially. the same as the previous Kindle Paperwhite but with a fantastic upgraded (300 dpi) screen, more memory and storage it's a terrific reading device. This review aims to describe both this product, and compare it with the other Kindle devices available to help you choose the best one for you.Before I start, Ive noticed several complains about Kindle not supporting the ePub format used by Canadian public libraries. Dont be put off, theres a solution in the Frequently Asked Questions section below.This review is broken up into sections so you can skip the less interesting bits. If youre in a hurry Ive included a summary at the start, and a Frequently Asked Questions section at the end.Summary - What can you do with it-----------------------------------------* Read a book. It can store 1,000s of books - take an entire l…",
                     "text_truncated": true,
-                    "feature_sentiment_score": 1.0,
                     "extra_contrast_snippets": [
                         "Kindle Voyger - around US 219-289 (Doesnt seem to be on sale in Amazon Canada)4.",
                         "However, if you own a prior device, youll notice the huge leap in screen quality, contrast and performance.*** The Voyage ***Far more expensive that Paperwhite, this is thinner and 26g lighter."
@@ -143,134 +128,96 @@
                 {
                     "review_id": 15,
                     "rating": 5.0,
-                    "polarity": "positive",
-                    "model_sentiment": "positive",
+                    "sentiment": "positive",
                     "month": "2014-07",
                     "cluster": 0,
                     "centroid_distance": 0.949,
-                    "helpful_votes": 0,
                     "copies_merged": 1,
-                    "rating_conflict": false,
-                    "title": "I love it!",
                     "text": "I love my kindle! I got one for my fiance on his birthday, he loved it!!!!!!! so I decided to get one for myself as well and I am glad I did. It is very easy to read books in it. I LOVE the dictionary on this little device. Normally I just skip a word I don't know the meaning of and try to guess what it means in the context but with kindle, I just press and hold my finger on the word I don't know and translation pops up! so essentially, the meaning of a new word is at your finger tips! )If you love to read books, I highly recommend kindle.However, if you only read Manga or Comic books, if you are a fan of buying how to draw, how to sew books I do not recommend kindle for you. It is not easy to navigate trough pictures and slides.So if you are a fan of reading novels just buy it now!If you are a manga fan, just buy your manga books from bookstores.",
-                    "text_truncated": false,
-                    "feature_sentiment_score": 1.0
+                    "text_truncated": false
                 },
                 {
                     "review_id": 17,
                     "rating": 5.0,
-                    "polarity": "positive",
-                    "model_sentiment": "positive",
+                    "sentiment": "positive",
                     "month": "2014-07",
                     "cluster": 0,
                     "centroid_distance": 0.949,
-                    "helpful_votes": 0,
                     "copies_merged": 1,
-                    "rating_conflict": false,
-                    "title": "Works great and I love the built-in light",
                     "text": "Exactly what it is supposed to be. Works great and I love the built-in light. Perfect reader, and very quick delivery.",
-                    "text_truncated": false,
-                    "feature_sentiment_score": 1.0
+                    "text_truncated": false
                 },
                 {
                     "review_id": 20,
                     "rating": 5.0,
-                    "polarity": "positive",
-                    "model_sentiment": "positive",
+                    "sentiment": "positive",
                     "month": "2014-07",
                     "cluster": 0,
                     "centroid_distance": 0.949,
-                    "helpful_votes": 0,
                     "copies_merged": 1,
-                    "rating_conflict": false,
-                    "title": "Seamless Reasing Experience",
                     "text": "Almost like reading a real book. Don't is crisp, sharp and easy to read. I've held out from buying a reader for years because I could never quite get past the fact it wasn't a book. With this new kindle I don't even notice, I am immediately immersed. Wildly better than I expected.",
-                    "text_truncated": false,
-                    "feature_sentiment_score": 1.0
+                    "text_truncated": false
                 },
                 {
                     "review_id": 21,
                     "rating": 5.0,
-                    "polarity": "positive",
-                    "model_sentiment": "positive",
+                    "sentiment": "positive",
                     "month": "2014-07",
                     "cluster": 0,
                     "centroid_distance": 0.949,
-                    "helpful_votes": 0,
                     "copies_merged": 1,
-                    "rating_conflict": false,
-                    "title": "A great addition to the Kindle range",
                     "text": "I already had an original Kindle Paperwhite and loved it. Buying this in addition seemed like a bit of an indulgence but I am so pleased I made this move. I love the new font and the clarity of the screen. I love that the Kindle comes to life when I open the cover (I bought a new cover with the magnetic clasp). While there is nothing dramatic about the evolving of the Kindle there are enough changes and improvements for me to feel I have made a great purchase which I am happy with. I also have a bunch of books from my Amazon.co.uk site which I access on my 'old' Kindle (I couldn't work out how, if at all, I can move books from one Amazon jurisdiction to another) so this has proved a good purchase all round.",
-                    "text_truncated": false,
-                    "feature_sentiment_score": 1.0
+                    "text_truncated": false
                 }
             ]
         },
         "2015-07": {
-            "positive": [
-                {
-                    "review_id": 2,
-                    "rating": 5.0,
-                    "polarity": "positive",
-                    "model_sentiment": "positive",
-                    "month": "2015-07",
-                    "cluster": 0,
-                    "centroid_distance": 0.7977,
-                    "helpful_votes": 69,
-                    "copies_merged": 3,
-                    "rating_conflict": false,
-                    "title": "Great for those that just want an e-reader",
-                    "text": "I am enjoying it so far. Great for reading. Had the original Fire since 2012. The Fire used to make my eyes hurt if I read too long. Haven't experienced that with the Paperwhite yet.",
-                    "text_truncated": false,
-                    "feature_sentiment_score": 0.75
-                },
+            "neutral": [
                 {
                     "review_id": 5,
                     "rating": 5.0,
-                    "polarity": "positive",
-                    "model_sentiment": "neutral",
+                    "sentiment": "neutral",
                     "month": "2015-07",
                     "cluster": 0,
                     "centroid_distance": 0.949,
-                    "helpful_votes": 0,
                     "copies_merged": 1,
-                    "rating_conflict": false,
-                    "title": "Great device for reading.",
                     "text": "My previous kindle was a DX, this is my second kindle in years. Love the form factor and all but I do miss the physical buttons for page turning. There is a glitch in the software though. I use the English interface but occasionally I would like to translate words into traditional Chinese. However, it seems that the traditional Chinese characters cannot display correctly and become small boxes. The simplified Chinese characters can be displayed correctly though.",
-                    "text_truncated": false,
-                    "feature_sentiment_score": 1.0
+                    "text_truncated": false
+                }
+            ],
+            "positive": [
+                {
+                    "review_id": 2,
+                    "rating": 4.666666666666667,
+                    "sentiment": "positive",
+                    "month": "2015-07",
+                    "cluster": 0,
+                    "centroid_distance": 0.7977,
+                    "copies_merged": 3,
+                    "text": "I am enjoying it so far. Great for reading. Had the original Fire since 2012. The Fire used to make my eyes hurt if I read too long. Haven't experienced that with the Paperwhite yet.",
+                    "text_truncated": false
                 },
                 {
                     "review_id": 7,
                     "rating": 5.0,
-                    "polarity": "positive",
-                    "model_sentiment": "positive",
+                    "sentiment": "positive",
                     "month": "2015-07",
                     "cluster": 0,
                     "centroid_distance": 0.949,
-                    "helpful_votes": 0,
                     "copies_merged": 1,
-                    "rating_conflict": false,
-                    "title": "Definitely better than the previous generation",
                     "text": "Just got mine right now. Looks the same as the previous generation except for the Kindle logo (it's black this time), feels a little heavier, the screen is a little warmer toned than the previous one, BUT the resolution is SO MUCH BETTER! The 300 ppi are definitely obvious and the new font is worth the money.Totally recommend it for a book lover!I'll give it 4 stars instead of 5 because I am used to a cooler screen, but I'm sure I'll get used to this one soon too :)",
-                    "text_truncated": false,
-                    "feature_sentiment_score": 1.0
+                    "text_truncated": false
                 },
                 {
                     "review_id": 10,
                     "rating": 5.0,
-                    "polarity": "positive",
-                    "model_sentiment": "positive",
+                    "sentiment": "positive",
                     "month": "2015-07",
                     "cluster": 0,
                     "centroid_distance": 0.949,
-                    "helpful_votes": 0,
                     "copies_merged": 1,
-                    "rating_conflict": false,
-                    "title": "Give this to a book-loving-new-mommy-who-breastfeeds",
                     "text": "As reviewed by the wife This is the perfect thing for a new mommy who loves to read books! As soon as I had my baby girl, I had to stop reading my novels because I had to give the baby my full attention. But how much time do I spend laying in bed, on my side, with the baby while she feeds Especially prior to 4 months when feeding took as long as 45 minutes! Not to mention cluster feeds during growth spurts! A book was out of the question because it's sooo tiring to hold up in side-lying-breastfeeding-position. My new Kindle was the solution! It's light, easy to disinfect (I use baby wipes on the case whenever I feel like it's not clean enough to go on the bed with the baby) and you don't need to keep a finger in the middle of the pages to keep it from closing - you know what I mean!And for some reason it's much easier to go through a book with a Kindle compared to an actual book. I never…",
                     "text_truncated": true,
-                    "feature_sentiment_score": 1.0,
                     "extra_contrast_snippets": [
                         "I never thought I'd be converted into the Kindle culture but here we are!"
                     ]
@@ -282,18 +229,13 @@
                 {
                     "review_id": 0,
                     "rating": 5.0,
-                    "polarity": "positive",
-                    "model_sentiment": "positive",
+                    "sentiment": "positive",
                     "month": "2015-08",
                     "cluster": 0,
                     "centroid_distance": 0.8152,
-                    "helpful_votes": 139,
                     "copies_merged": 2,
-                    "rating_conflict": false,
-                    "title": "Paperwhite voyage, no regrets!",
                     "text": "I initially had trouble deciding between the paperwhite and the voyage because reviews more or less said the same thing: the paperwhite is great, but if you have spending money, go for the voyage.Fortunately, I had friends who owned each, so I ended up buying the paperwhite on this basis: both models now have 300 ppi, so the 80 dollar jump turns out pricey the voyage's page press isn't always sensitive, and if you are fine with a specific setting, you don't need auto light adjustment).It's been a week and I am loving my paperwhite, no regrets! The touch screen is receptive and easy to use, and I keep the light at a specific setting regardless of the time of day. (In any case, it's not hard to change the setting either, as you'll only be changing the light level at a certain time of day, not every now and then while reading).Also glad that I went for the international shipping option with…",
                     "text_truncated": true,
-                    "feature_sentiment_score": 1.0,
                     "extra_contrast_snippets": [
                         "Extra expense, but delivery was on time, with tracking, and I didnt need to worry about customs, which I may have if I used a third party shipping service."
                     ]
@@ -301,18 +243,13 @@
                 {
                     "review_id": 11,
                     "rating": 5.0,
-                    "polarity": "positive",
-                    "model_sentiment": "positive",
+                    "sentiment": "positive",
                     "month": "2015-08",
                     "cluster": 0,
                     "centroid_distance": 0.949,
-                    "helpful_votes": 0,
                     "copies_merged": 1,
-                    "rating_conflict": false,
-                    "title": "Trouble-free international shipping, and easy to convert ePub",
                     "text": "My new Kindle Paperwhite came from the USA to a small town in Sweden in just five days. Payment of tax and customs handled by Amazon. Had not the UPS been so square (they think everyone sits at home all day) I had received it a day earlier.I am very pleased with the e-reader, easy on the eyes, and comfortable to hold in one hand. Even if I buy many books from Amazon I also want to read books in the ePub format. A positive surprise was how easy it is to convert ePub format to Amazon's own format. I use the program Calibre and then I just send the book as an attachment in an e-mail to my Kindle. Quick and easy!",
-                    "text_truncated": false,
-                    "feature_sentiment_score": 1.0
+                    "text_truncated": false
                 }
             ]
         },
@@ -321,18 +258,13 @@
                 {
                     "review_id": 1,
                     "rating": 5.0,
-                    "polarity": "positive",
-                    "model_sentiment": "positive",
+                    "sentiment": "positive",
                     "month": "2015-09",
                     "cluster": 0,
                     "centroid_distance": 0.7856,
-                    "helpful_votes": 126,
                     "copies_merged": 2,
-                    "rating_conflict": false,
-                    "title": "One Simply Could Not Ask For More",
                     "text": "Allow me to preface this with a little history. I am (was) a casual reader who owned a Nook Simple Touch from 2011. I've read the Harry Potter series, Girl with the Dragon Tattoo series, 1984, Brave New World, and a few other key titles. Fair to say my Nook did not get as much use as many others may have gotten from theirs.Fast forward to today. I have had a full week with my new Kindle Paperwhite and I have to admit, I'm in love. Not just with the Kindle, but with reading all over again! Now let me relate this review, love, and reading all back to the Kindle. The investment of 139.00 is in the experience you will receive when you buy a Kindle. You are not simply paying for a screen there is an entire experience included in buying from Amazon.I have been reading The Hunger Games trilogy and shall be moving onto the Divergent series soon after. Here is the thing with the Nook that hindere…",
                     "text_truncated": true,
-                    "feature_sentiment_score": 1.0,
                     "extra_contrast_snippets": [
                         "However, with my Paperwhite, I now have that feeling!"
                     ]
@@ -340,22 +272,17 @@
             ]
         },
         "2016-08": {
-            "positive": [
+            "neutral": [
                 {
                     "review_id": 4,
                     "rating": 5.0,
-                    "polarity": "positive",
-                    "model_sentiment": "neutral",
+                    "sentiment": "neutral",
                     "month": "2016-08",
                     "cluster": 0,
                     "centroid_distance": 0.8854,
-                    "helpful_votes": 17,
                     "copies_merged": 1,
-                    "rating_conflict": false,
-                    "title": "I LOVE IT",
                     "text": "I have to say upfront - I don't like coroporate, hermetically closed stuff like anything by Apple or in this case, Amazon. I like having devices on which I can put anything I want and use it. But...I was a fairly happy user of a Nook Touch for several years, but couldn't use all its functionalities since I live in Serbia. Then I lost the Nook and since no other devices can actually be fully used in Serbia (buying books with them, using their online capabilities) except the Kindle, and since no one except Amazon ships to Serbia, and since I've actually been a happy Amazon customer since 2005 over friends' accounts and since 2007 through my own, and since the Kindle definitely has the best technology - why not buy itSo I did. What I read in many reviews about the screen/light of the Paperwhite and similar devices was no problem with mine. The light disperses just fine, except a few black b…",
                     "text_truncated": true,
-                    "feature_sentiment_score": 1.0,
                     "extra_contrast_snippets": [
                         "The light disperses just fine, except a few black blotches (maybe you can see it in the picture) at the bottom of the screen, which are actually shadows of the black plastic casing and thus can't really be avoided.",
                         "As you can see in the picture without the light - there are no blotches with light out.The Paperwhite's screen is just marvelous at 300 ppi, the touchscreen works just fine, the store works here in Serbia, and in these two days I've been using it, I'm a happy …"
@@ -368,18 +295,13 @@
                 {
                     "review_id": 3,
                     "rating": 5.0,
-                    "polarity": "positive",
-                    "model_sentiment": "positive",
+                    "sentiment": "positive",
                     "month": "2017-06",
                     "cluster": 0,
                     "centroid_distance": 0.941,
-                    "helpful_votes": 2,
                     "copies_merged": 1,
-                    "rating_conflict": false,
-                    "title": "Love / Hate relationship",
                     "text": "I bought one of the first Paperwhites and have been very pleased with it its been a constant companion and I suppose Ive read, on average, a book every three days for the past however many years on it. I wouldnt give it up youd have to pry it from my cold dead fingers.For sundry logistical reasons, Ive also made good use of Amazons Kindle app on my iPhone. No Paperwhite screen, naturally, and all the cool usability that delivers, but it works well and has its own attractions as a companion to the Kindle.Of course, there are aspects of the Paperwhite which I would like to critique. Ah you knew that was coming somewhere, didnt you.As a member of BookBub, I get a daily list of alerts and book deals in my chosen genres. I take on many of them, however, Ive found that, even with the best will in the world, I cant keep up. Some days it seems that for every book I read, Ive bought two. Theres j…",
                     "text_truncated": true,
-                    "feature_sentiment_score": 1.0,
                     "extra_contrast_snippets": [
                         "Not just very slow, but so slow you think its malfunctioning.",
                         "But I figure I would need a second Paperwhite to read while Im waiting for actions to complete on the first one."
@@ -391,148 +313,133 @@
     "evidence": {
         "neutral": [
             {
-                "review_id": 16,
-                "rating": 4.0,
-                "polarity": "neutral",
-                "model_sentiment": "neutral",
-                "month": "2014-07",
-                "cluster": 0,
-                "centroid_distance": 0.9788,
-                "helpful_votes": 0,
-                "copies_merged": 1,
-                "rating_conflict": false,
-                "title": "Un plaisir",
-                "text": "Vraiment bon petit appareil , lger et facile d emploiJ ai hte de m en servir sur les plages cet hiverBelle bibliothque de livres disponiblesBon achat en bref",
-                "text_truncated": false,
-                "feature_sentiment_score": 0.75
-            },
-            {
-                "review_id": 18,
-                "rating": 4.0,
-                "polarity": "neutral",
-                "model_sentiment": "neutral",
-                "month": "2014-07",
-                "cluster": 1,
-                "centroid_distance": 0.9364,
-                "helpful_votes": 0,
-                "copies_merged": 1,
-                "rating_conflict": false,
-                "title": "Trs utile",
-                "text": "Trs heureux que les livres soient sur Icloud. Aprs m'tre fait voler, c'est bien de pouvoir retrouver tous mes livres avec toutes les notes que j'avais prises.",
-                "text_truncated": false,
-                "feature_sentiment_score": 0.75
-            }
-        ],
-        "positive": [
-            {
-                "review_id": 1,
-                "rating": 5.0,
-                "polarity": "positive",
-                "model_sentiment": "positive",
-                "month": "2015-09",
-                "cluster": 0,
-                "centroid_distance": 0.7856,
-                "helpful_votes": 126,
-                "copies_merged": 2,
-                "rating_conflict": false,
-                "title": "One Simply Could Not Ask For More",
-                "text": "Allow me to preface this with a little history. I am (was) a casual reader who owned a Nook Simple Touch from 2011. I've read the Harry Potter series, Girl with the Dragon Tattoo series, 1984, Brave New World, and a few other key titles. Fair to say my Nook did not get as much use as many others may have gotten from theirs.Fast forward to today. I have had a full week with my new Kindle Paperwhite and I have to admit, I'm in love. Not just with the Kindle, but with reading all over again! Now let me relate this review, love, and reading all back to the Kindle. The investment of 139.00 is in the experience you will receive when you buy a Kindle. You are not simply paying for a screen there is an entire experience included in buying from Amazon.I have been reading The Hunger Games trilogy and shall be moving onto the Divergent series soon after. Here is the thing with the Nook that hindere…",
-                "text_truncated": true,
-                "feature_sentiment_score": 1.0,
-                "extra_contrast_snippets": [
-                    "However, with my Paperwhite, I now have that feeling!"
-                ]
-            },
-            {
-                "review_id": 2,
-                "rating": 5.0,
-                "polarity": "positive",
-                "model_sentiment": "positive",
-                "month": "2015-07",
-                "cluster": 0,
-                "centroid_distance": 0.7977,
-                "helpful_votes": 69,
-                "copies_merged": 3,
-                "rating_conflict": false,
-                "title": "Great for those that just want an e-reader",
-                "text": "I am enjoying it so far. Great for reading. Had the original Fire since 2012. The Fire used to make my eyes hurt if I read too long. Haven't experienced that with the Paperwhite yet.",
-                "text_truncated": false,
-                "feature_sentiment_score": 0.75
-            },
-            {
-                "review_id": 0,
-                "rating": 5.0,
-                "polarity": "positive",
-                "model_sentiment": "positive",
-                "month": "2015-08",
-                "cluster": 0,
-                "centroid_distance": 0.8152,
-                "helpful_votes": 139,
-                "copies_merged": 2,
-                "rating_conflict": false,
-                "title": "Paperwhite voyage, no regrets!",
-                "text": "I initially had trouble deciding between the paperwhite and the voyage because reviews more or less said the same thing: the paperwhite is great, but if you have spending money, go for the voyage.Fortunately, I had friends who owned each, so I ended up buying the paperwhite on this basis: both models now have 300 ppi, so the 80 dollar jump turns out pricey the voyage's page press isn't always sensitive, and if you are fine with a specific setting, you don't need auto light adjustment).It's been a week and I am loving my paperwhite, no regrets! The touch screen is receptive and easy to use, and I keep the light at a specific setting regardless of the time of day. (In any case, it's not hard to change the setting either, as you'll only be changing the light level at a certain time of day, not every now and then while reading).Also glad that I went for the international shipping option with…",
-                "text_truncated": true,
-                "feature_sentiment_score": 1.0,
-                "extra_contrast_snippets": [
-                    "Extra expense, but delivery was on time, with tracking, and I didnt need to worry about customs, which I may have if I used a third party shipping service."
-                ]
-            },
-            {
                 "review_id": 4,
                 "rating": 5.0,
-                "polarity": "positive",
-                "model_sentiment": "neutral",
+                "sentiment": "neutral",
                 "month": "2016-08",
                 "cluster": 0,
                 "centroid_distance": 0.8854,
-                "helpful_votes": 17,
                 "copies_merged": 1,
-                "rating_conflict": false,
-                "title": "I LOVE IT",
                 "text": "I have to say upfront - I don't like coroporate, hermetically closed stuff like anything by Apple or in this case, Amazon. I like having devices on which I can put anything I want and use it. But...I was a fairly happy user of a Nook Touch for several years, but couldn't use all its functionalities since I live in Serbia. Then I lost the Nook and since no other devices can actually be fully used in Serbia (buying books with them, using their online capabilities) except the Kindle, and since no one except Amazon ships to Serbia, and since I've actually been a happy Amazon customer since 2005 over friends' accounts and since 2007 through my own, and since the Kindle definitely has the best technology - why not buy itSo I did. What I read in many reviews about the screen/light of the Paperwhite and similar devices was no problem with mine. The light disperses just fine, except a few black b…",
                 "text_truncated": true,
-                "feature_sentiment_score": 1.0,
                 "extra_contrast_snippets": [
                     "The light disperses just fine, except a few black blotches (maybe you can see it in the picture) at the bottom of the screen, which are actually shadows of the black plastic casing and thus can't really be avoided.",
                     "As you can see in the picture without the light - there are no blotches with light out.The Paperwhite's screen is just marvelous at 300 ppi, the touchscreen works just fine, the store works here in Serbia, and in these two days I've been using it, I'm a happy …"
                 ]
             },
             {
+                "review_id": 5,
+                "rating": 5.0,
+                "sentiment": "neutral",
+                "month": "2015-07",
+                "cluster": 0,
+                "centroid_distance": 0.949,
+                "copies_merged": 1,
+                "text": "My previous kindle was a DX, this is my second kindle in years. Love the form factor and all but I do miss the physical buttons for page turning. There is a glitch in the software though. I use the English interface but occasionally I would like to translate words into traditional Chinese. However, it seems that the traditional Chinese characters cannot display correctly and become small boxes. The simplified Chinese characters can be displayed correctly though.",
+                "text_truncated": false
+            },
+            {
+                "review_id": 16,
+                "rating": 4.0,
+                "sentiment": "neutral",
+                "month": "2014-07",
+                "cluster": 0,
+                "centroid_distance": 0.9788,
+                "copies_merged": 1,
+                "text": "Vraiment bon petit appareil , lger et facile d emploiJ ai hte de m en servir sur les plages cet hiverBelle bibliothque de livres disponiblesBon achat en bref",
+                "text_truncated": false
+            },
+            {
+                "review_id": 18,
+                "rating": 4.0,
+                "sentiment": "neutral",
+                "month": "2014-07",
+                "cluster": 1,
+                "centroid_distance": 0.9364,
+                "copies_merged": 1,
+                "text": "Trs heureux que les livres soient sur Icloud. Aprs m'tre fait voler, c'est bien de pouvoir retrouver tous mes livres avec toutes les notes que j'avais prises.",
+                "text_truncated": false
+            }
+        ],
+        "positive": [
+            {
+                "review_id": 1,
+                "rating": 5.0,
+                "sentiment": "positive",
+                "month": "2015-09",
+                "cluster": 0,
+                "centroid_distance": 0.7856,
+                "copies_merged": 2,
+                "text": "Allow me to preface this with a little history. I am (was) a casual reader who owned a Nook Simple Touch from 2011. I've read the Harry Potter series, Girl with the Dragon Tattoo series, 1984, Brave New World, and a few other key titles. Fair to say my Nook did not get as much use as many others may have gotten from theirs.Fast forward to today. I have had a full week with my new Kindle Paperwhite and I have to admit, I'm in love. Not just with the Kindle, but with reading all over again! Now let me relate this review, love, and reading all back to the Kindle. The investment of 139.00 is in the experience you will receive when you buy a Kindle. You are not simply paying for a screen there is an entire experience included in buying from Amazon.I have been reading The Hunger Games trilogy and shall be moving onto the Divergent series soon after. Here is the thing with the Nook that hindere…",
+                "text_truncated": true,
+                "extra_contrast_snippets": [
+                    "However, with my Paperwhite, I now have that feeling!"
+                ]
+            },
+            {
+                "review_id": 2,
+                "rating": 4.666666666666667,
+                "sentiment": "positive",
+                "month": "2015-07",
+                "cluster": 0,
+                "centroid_distance": 0.7977,
+                "copies_merged": 3,
+                "text": "I am enjoying it so far. Great for reading. Had the original Fire since 2012. The Fire used to make my eyes hurt if I read too long. Haven't experienced that with the Paperwhite yet.",
+                "text_truncated": false
+            },
+            {
+                "review_id": 0,
+                "rating": 5.0,
+                "sentiment": "positive",
+                "month": "2015-08",
+                "cluster": 0,
+                "centroid_distance": 0.8152,
+                "copies_merged": 2,
+                "text": "I initially had trouble deciding between the paperwhite and the voyage because reviews more or less said the same thing: the paperwhite is great, but if you have spending money, go for the voyage.Fortunately, I had friends who owned each, so I ended up buying the paperwhite on this basis: both models now have 300 ppi, so the 80 dollar jump turns out pricey the voyage's page press isn't always sensitive, and if you are fine with a specific setting, you don't need auto light adjustment).It's been a week and I am loving my paperwhite, no regrets! The touch screen is receptive and easy to use, and I keep the light at a specific setting regardless of the time of day. (In any case, it's not hard to change the setting either, as you'll only be changing the light level at a certain time of day, not every now and then while reading).Also glad that I went for the international shipping option with…",
+                "text_truncated": true,
+                "extra_contrast_snippets": [
+                    "Extra expense, but delivery was on time, with tracking, and I didnt need to worry about customs, which I may have if I used a third party shipping service."
+                ]
+            },
+            {
                 "review_id": 3,
                 "rating": 5.0,
-                "polarity": "positive",
-                "model_sentiment": "positive",
+                "sentiment": "positive",
                 "month": "2017-06",
                 "cluster": 0,
                 "centroid_distance": 0.941,
-                "helpful_votes": 2,
                 "copies_merged": 1,
-                "rating_conflict": false,
-                "title": "Love / Hate relationship",
                 "text": "I bought one of the first Paperwhites and have been very pleased with it its been a constant companion and I suppose Ive read, on average, a book every three days for the past however many years on it. I wouldnt give it up youd have to pry it from my cold dead fingers.For sundry logistical reasons, Ive also made good use of Amazons Kindle app on my iPhone. No Paperwhite screen, naturally, and all the cool usability that delivers, but it works well and has its own attractions as a companion to the Kindle.Of course, there are aspects of the Paperwhite which I would like to critique. Ah you knew that was coming somewhere, didnt you.As a member of BookBub, I get a daily list of alerts and book deals in my chosen genres. I take on many of them, however, Ive found that, even with the best will in the world, I cant keep up. Some days it seems that for every book I read, Ive bought two. Theres j…",
                 "text_truncated": true,
-                "feature_sentiment_score": 1.0,
                 "extra_contrast_snippets": [
                     "Not just very slow, but so slow you think its malfunctioning.",
                     "But I figure I would need a second Paperwhite to read while Im waiting for actions to complete on the first one."
                 ]
             },
             {
-                "review_id": 5,
+                "review_id": 7,
                 "rating": 5.0,
-                "polarity": "positive",
-                "model_sentiment": "neutral",
+                "sentiment": "positive",
                 "month": "2015-07",
                 "cluster": 0,
                 "centroid_distance": 0.949,
-                "helpful_votes": 0,
                 "copies_merged": 1,
-                "rating_conflict": false,
-                "title": "Great device for reading.",
-                "text": "My previous kindle was a DX, this is my second kindle in years. Love the form factor and all but I do miss the physical buttons for page turning. There is a glitch in the software though. I use the English interface but occasionally I would like to translate words into traditional Chinese. However, it seems that the traditional Chinese characters cannot display correctly and become small boxes. The simplified Chinese characters can be displayed correctly though.",
-                "text_truncated": false,
-                "feature_sentiment_score": 1.0
+                "text": "Just got mine right now. Looks the same as the previous generation except for the Kindle logo (it's black this time), feels a little heavier, the screen is a little warmer toned than the previous one, BUT the resolution is SO MUCH BETTER! The 300 ppi are definitely obvious and the new font is worth the money.Totally recommend it for a book lover!I'll give it 4 stars instead of 5 because I am used to a cooler screen, but I'm sure I'll get used to this one soon too :)",
+                "text_truncated": false
+            },
+            {
+                "review_id": 10,
+                "rating": 5.0,
+                "sentiment": "positive",
+                "month": "2015-07",
+                "cluster": 0,
+                "centroid_distance": 0.949,
+                "copies_merged": 1,
+                "text": "As reviewed by the wife This is the perfect thing for a new mommy who loves to read books! As soon as I had my baby girl, I had to stop reading my novels because I had to give the baby my full attention. But how much time do I spend laying in bed, on my side, with the baby while she feeds Especially prior to 4 months when feeding took as long as 45 minutes! Not to mention cluster feeds during growth spurts! A book was out of the question because it's sooo tiring to hold up in side-lying-breastfeeding-position. My new Kindle was the solution! It's light, easy to disinfect (I use baby wipes on the case whenever I feel like it's not clean enough to go on the bed with the baby) and you don't need to keep a finger in the middle of the pages to keep it from closing - you know what I mean!And for some reason it's much easier to go through a book with a Kindle compared to an actual book. I never…",
+                "text_truncated": true,
+                "extra_contrast_snippets": [
+                    "I never thought I'd be converted into the Kindle culture but here we are!"
+                ]
             }
         ]
     }
