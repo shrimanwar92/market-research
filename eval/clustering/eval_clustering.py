@@ -11,7 +11,7 @@ sys.path.append(
 )
 
 from constants import (
-    CLUSTER_BASELINE_PATH,
+    CLUSTER_CENTEROIDS_PATH,
     GOLD_DATASET_PATH,
     GOLD_LABELLED_DATASET_PATH,
     TRAIN_AUDIT_REPORT,
@@ -194,13 +194,13 @@ def generate_cluster_baseline(cluster_col="Cluster"):
         np.concatenate(all_distances)
     )
 
-    with open(CLUSTER_BASELINE_PATH, "w", encoding="utf-8") as file:
+    with open(CLUSTER_CENTEROIDS_PATH, "w", encoding="utf-8") as file:
         json.dump(baseline, file, indent=4, allow_nan=False)
 
     print(f"Clusters: {baseline['cluster_count']}")
     print(f"Samples: {baseline['n_samples']}")
     print(f"Backfilled features: {backfilled_features}")
-    print(f"Baseline saved to: {CLUSTER_BASELINE_PATH}")
+    print(f"Baseline saved to: {CLUSTER_CENTEROIDS_PATH}")
 
     return baseline
 

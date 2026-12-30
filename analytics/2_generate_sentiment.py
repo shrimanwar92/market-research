@@ -240,6 +240,6 @@ if __name__ == "__main__":
     
     run_twitter_sentiment_enrichment(
         df,
-        ReviewColumn.TEXT,
+        ReviewColumn.TEXT, 
         ReviewColumn.TITLE
     )

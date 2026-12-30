@@ -1,0 +1,184 @@
+{
+    "asin": "B00QJDU3KY",
+    "prompt": "Write a product-feedback brief from this frozen packet (<asin>_llm_packet.json).\nRules:\n1. Use only numbers from `facts`.\n2. Cite review IDs like [#123] from `monthly_representatives` or `evidence`.\n3. Do not treat clusters as topics.\n",
+    "facts": {
+        "product_name": "Kindle Paperwhite",
+        "review_count": 23,
+        "avg_rating": 4.7826,
+        "avg_feature_sentiment_score": 0.9457,
+        "sentiment_counts": {
+            "positive": 19,
+            "neutral": 4
+        },
+        "cluster_counts": {
+            "0": 22,
+            "1": 1
+        },
+        "months": [
+            "2015-07",
+            "2015-08",
+            "2015-09",
+            "2016-08",
+            "2017-06"
+        ]
+    },
+    "monthly_representatives": {
+        "2015-07": {
+            "positive": [
+                {
+                    "review_id": 2,
+                    "rating": 4.0,
+                    "sentiment": "positive",
+                    "feature_sentiment_score": 0.75,
+                    "month": "2015-07",
+                    "cluster": 0,
+                    "centroid_distance": 0.7977,
+                    "helpful_votes": 69,
+                    "title": "Great for those that just want an e-reader",
+                    "text": "I am enjoying it so far. Great for reading. Had the original Fire since 2012. The Fire used to make my eyes hurt if I read too long. Haven't experienced that with the Paperwhite yet."
+                }
+            ]
+        },
+        "2015-08": {
+            "positive": [
+                {
+                    "review_id": 0,
+                    "rating": 5.0,
+                    "sentiment": "positive",
+                    "feature_sentiment_score": 1.0,
+                    "month": "2015-08",
+                    "cluster": 0,
+                    "centroid_distance": 0.8152,
+                    "helpful_votes": 139,
+                    "title": "Paperwhite voyage, no regrets!",
+                    "text": "I initially had trouble deciding between the paperwhite and the voyage because reviews more or less said the same thing: the paperwhite is great, but if you have spending money, go for the voyage.Fortunately, I had friends who owned each, so I ended up buying the paperwhite on this basis: both models now have 300 ppi, so the 80 dollar jump turns out pricey t\u2026"
+                }
+            ]
+        },
+        "2015-09": {
+            "positive": [
+                {
+                    "review_id": 1,
+                    "rating": 5.0,
+                    "sentiment": "positive",
+                    "feature_sentiment_score": 1.0,
+                    "month": "2015-09",
+                    "cluster": 0,
+                    "centroid_distance": 0.7856,
+                    "helpful_votes": 126,
+                    "title": "One Simply Could Not Ask For More",
+                    "text": "Allow me to preface this with a little history. I am (was) a casual reader who owned a Nook Simple Touch from 2011. I've read the Harry Potter series, Girl with the Dragon Tattoo series, 1984, Brave New World, and a few other key titles. Fair to say my Nook did not get as much use as many others may have gotten from theirs.Fast forward to today. I have had a\u2026"
+                }
+            ]
+        },
+        "2016-08": {
+            "neutral": [
+                {
+                    "review_id": 4,
+                    "rating": 5.0,
+                    "sentiment": "neutral",
+                    "feature_sentiment_score": 1.0,
+                    "month": "2016-08",
+                    "cluster": 0,
+                    "centroid_distance": 0.8854,
+                    "helpful_votes": 17,
+                    "title": "I LOVE IT",
+                    "text": "I have to say upfront - I don't like coroporate, hermetically closed stuff like anything by Apple or in this case, Amazon. I like having devices on which I can put anything I want and use it. But...I was a fairly happy user of a Nook Touch for several years, but couldn't use all its functionalities since I live in Serbia. Then I lost the Nook and since no ot\u2026"
+                }
+            ]
+        },
+        "2017-06": {
+            "positive": [
+                {
+                    "review_id": 3,
+                    "rating": 5.0,
+                    "sentiment": "positive",
+                    "feature_sentiment_score": 1.0,
+                    "month": "2017-06",
+                    "cluster": 0,
+                    "centroid_distance": 0.941,
+                    "helpful_votes": 2,
+                    "title": "Love / Hate relationship",
+                    "text": "I bought one of the first Paperwhites and have been very pleased with it its been a constant companion and I suppose Ive read, on average, a book every three days for the past however many years on it. I wouldnt give it up youd have to pry it from my cold dead fingers.For sundry logistical reasons, Ive also made good use of Amazons Kindle app on my iPhone. N\u2026"
+                }
+            ]
+        }
+    },
+    "evidence": {
+        "negative": [],
+        "positive": [
+            {
+                "review_id": 1,
+                "rating": 5.0,
+                "sentiment": "positive",
+                "feature_sentiment_score": 1.0,
+                "month": "2015-09",
+                "cluster": 0,
+                "centroid_distance": 0.7856,
+                "helpful_votes": 126,
+                "title": "One Simply Could Not Ask For More",
+                "text": "Allow me to preface this with a little history. I am (was) a casual reader who owned a Nook Simple Touch from 2011. I've read the Harry Potter series, Girl with the Dragon Tattoo series, 1984, Brave New World, and a few other key titles. Fair to say my Nook did not get as much use as many others may have gotten from theirs.Fast forward to today. I have had a\u2026"
+            },
+            {
+                "review_id": 2,
+                "rating": 4.0,
+                "sentiment": "positive",
+                "feature_sentiment_score": 0.75,
+                "month": "2015-07",
+                "cluster": 0,
+                "centroid_distance": 0.7977,
+                "helpful_votes": 69,
+                "title": "Great for those that just want an e-reader",
+                "text": "I am enjoying it so far. Great for reading. Had the original Fire since 2012. The Fire used to make my eyes hurt if I read too long. Haven't experienced that with the Paperwhite yet."
+            },
+            {
+                "review_id": 0,
+                "rating": 5.0,
+                "sentiment": "positive",
+                "feature_sentiment_score": 1.0,
+                "month": "2015-08",
+                "cluster": 0,
+                "centroid_distance": 0.8152,
+                "helpful_votes": 139,
+                "title": "Paperwhite voyage, no regrets!",
+                "text": "I initially had trouble deciding between the paperwhite and the voyage because reviews more or less said the same thing: the paperwhite is great, but if you have spending money, go for the voyage.Fortunately, I had friends who owned each, so I ended up buying the paperwhite on this basis: both models now have 300 ppi, so the 80 dollar jump turns out pricey t\u2026"
+            },
+            {
+                "review_id": 3,
+                "rating": 5.0,
+                "sentiment": "positive",
+                "feature_sentiment_score": 1.0,
+                "month": "2017-06",
+                "cluster": 0,
+                "centroid_distance": 0.941,
+                "helpful_votes": 2,
+                "title": "Love / Hate relationship",
+                "text": "I bought one of the first Paperwhites and have been very pleased with it its been a constant companion and I suppose Ive read, on average, a book every three days for the past however many years on it. I wouldnt give it up youd have to pry it from my cold dead fingers.For sundry logistical reasons, Ive also made good use of Amazons Kindle app on my iPhone. N\u2026"
+            },
+            {
+                "review_id": 6,
+                "rating": 5.0,
+                "sentiment": "positive",
+                "feature_sentiment_score": 1.0,
+                "month": null,
+                "cluster": 0,
+                "centroid_distance": 0.949,
+                "helpful_votes": 0,
+                "title": "One Simply Could Not Ask For More 28 people found this helpful. Was this review helpful to you Yes No",
+                "text": "Allow me to preface this with a little history. I am (was) a casual reader who owned a Nook Simple Touch from 2011. I've read the Harry Potter series, Girl with the Dragon Tattoo series, 1984, Brave New World, and a few other key titles. Fair to say my Nook did not get as much use as many others may have gotten from theirs.Fast forward to today. I have had a\u2026"
+            },
+            {
+                "review_id": 7,
+                "rating": 5.0,
+                "sentiment": "positive",
+                "feature_sentiment_score": 1.0,
+                "month": null,
+                "cluster": 0,
+                "centroid_distance": 0.949,
+                "helpful_votes": 0,
+                "title": "Definitely better than the previous generation 16 people found this helpful. Was this review helpful to you Yes No",
+                "text": "Just got mine right now. Looks the same as the previous generation except for the Kindle logo (it's black this time), feels a little heavier, the screen is a little warmer toned than the previous one, BUT the resolution is SO MUCH BETTER! The 300 ppi are definitely obvious and the new font is worth the money.Totally recommend it for a book lover!I'll give it\u2026"
+            }
+        ]
+    }
+}
